@@ -15,70 +15,63 @@
   </ion-header>
 
   <ion-list>
-    
+
     <ion-item [class.tanpa-garis]="err_name">
-      <ion-input label="Nama Produk" labelPlacement="stacked" placeholder="Masukkan nama produk" 
-        [(ngModel)]="add_name"
-        [class.ion-invalid]="err_name"
-        [class.ion-touched]="err_name"
-        [errorText]="err_name" 
-        (ionBlur)="cekNama()" required></ion-input>
+      <ion-input label="Nama Produk" labelPlacement="stacked" placeholder="Masukkan nama produk" [(ngModel)]="add_name"
+        [class.ion-invalid]="err_name" [class.ion-touched]="err_name" [errorText]="err_name" (ionBlur)="cekNama()"
+        required></ion-input>
     </ion-item>
-    
+
 
     <ion-item [class.tanpa-garis]="err_kategori">
-      <ion-select label="Kategori Produk" labelPlacement="stacked" placeholder="Masukkan kategori produk" 
-        [(ngModel)]="add_kategori"
-        [class.ion-invalid]="err_kategori"
-        [class.ion-touched]="err_kategori"
-        [errorText]="err_kategori"
-        (ionBlur)="cekKategori()" required>
-         <ion-select-option value="Makanan">Makanan</ion-select-option>
-         <ion-select-option value="Minuman">Minuman</ion-select-option>
-         <ion-select-option value="Peralatan Makan">Peralatan Makan</ion-select-option>
-         <ion-select-option value="Elektronik">Elektronik</ion-select-option>
+      <ion-select label="Kategori Produk" labelPlacement="stacked" placeholder="Masukkan kategori produk"
+        [(ngModel)]="add_kategori" [class.ion-invalid]="err_kategori" [class.ion-touched]="err_kategori"
+        [errorText]="err_kategori" (ionBlur)="cekKategori()" required>
+        <ion-select-option value="Makanan">Makanan</ion-select-option>
+        <ion-select-option value="Minuman">Minuman</ion-select-option>
+        <ion-select-option value="Peralatan Makan">Peralatan Makan</ion-select-option>
+        <ion-select-option value="Elektronik">Elektronik</ion-select-option>
       </ion-select>
     </ion-item>
 
-    <ion-item [class.tanpa-garis]="err_url">
+    <ion-item>
+      <ion-radio-group [(ngModel)]="imageType">
+        <ion-radio value="URL" justify="start" labelPlacement="end">URL</ion-radio>
+        <ion-radio value="Camera" justify="start" labelPlacement="end">Camera</ion-radio>
+      </ion-radio-group>
+    </ion-item>
+    <ion-item *ngIf="imageType=='Camera'">
+      <ion-button (click)="captureImage()">Capture Image</ion-button>
+      <ion-img [src]="base64" />
+    </ion-item>
+
+    <ion-item [class.tanpa-garis]="err_url" *ngIf="imageType=='URL'">
       <ion-input type="url" label="Produk Image URL" labelPlacement="stacked" placeholder="Masukkan URL gambar produk"
-        [(ngModel)]="add_url" 
-        [class.ion-invalid]="err_url"
-        [class.ion-touched]="err_url"
-        [errorText]="err_url"
+        [(ngModel)]="add_url" [class.ion-invalid]="err_url" [class.ion-touched]="err_url" [errorText]="err_url"
         (ionBlur)="cekFormatUrl()" required></ion-input>
     </ion-item>
     <div *ngIf="add_url">
       <ion-img [src]="add_url" style="width:50%;height:50%;padding:20px"></ion-img>
     </div>
 
+
+
+
     <ion-item [class.tanpa-garis]="err_desc">
       <ion-textarea label="Deskripsi Produk" labelPlacement="stacked" placeholder="Masukkan deskripsi produk"
-        [autoGrow]="true" 
-        [(ngModel)]="add_desc" 
-        [class.ion-invalid]="err_desc"
-        [class.ion-touched]="err_desc"
-        [errorText]="err_desc"
-        (ionBlur)="cekDeskripsi()" required></ion-textarea>
+        [autoGrow]="true" [(ngModel)]="add_desc" [class.ion-invalid]="err_desc" [class.ion-touched]="err_desc"
+        [errorText]="err_desc" (ionBlur)="cekDeskripsi()" required></ion-textarea>
     </ion-item>
 
     <ion-item [class.tanpa-garis]="err_hargabeli">
       <ion-input type="number" label="Harga Beli" labelPlacement="stacked" placeholder="Masukkan harga beli"
-        [(ngModel)]="add_buyPrice" 
-        min="0" 
-        max="100000"
-        step="5000"
-        [class.ion-invalid]="err_hargabeli"
-        [class.ion-touched]="err_hargabeli"
-        [errorText]="err_hargabeli" 
-        (keyup)="cekHargaBeli()" required></ion-input>
+        [(ngModel)]="add_buyPrice" min="0" max="100000" step="5000" [class.ion-invalid]="err_hargabeli"
+        [class.ion-touched]="err_hargabeli" [errorText]="err_hargabeli" (keyup)="cekHargaBeli()" required></ion-input>
     </ion-item>
 
     <ion-item [class.tanpa-garis]="err_hargajual">
       <ion-select label="Harga Jual" labelPlacement="stacked" placeholder="Pilih harga jual yg sesuai"
-        [class.ion-invalid]="err_hargajual"
-        [class.ion-touched]="err_hargajual"
-        [errorText]="err_hargajual"
+        [class.ion-invalid]="err_hargajual" [class.ion-touched]="err_hargajual" [errorText]="err_hargajual"
         [(ngModel)]="add_sellPrice" required>
         <ion-select-option *ngFor="let hargaJual of arr_sellPrice" [value]="hargaJual">{{hargaJual}}</ion-select-option>
       </ion-select>
@@ -97,14 +90,10 @@
 
     <ion-button id="btnSubmit" type="submit" expand="block" (click)="cekSubmit()">
       <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
-       Submit
+      Submit
     </ion-button>
-    <ion-alert
-        [isOpen]="isAlertOpen"
-        [header]="alertHeader"
-        [message]="alertMessage"
-        [buttons]="alertButtons"
-        (didDismiss)="handleAlertDismiss()">
-      </ion-alert>
+    <ion-alert [isOpen]="isAlertOpen" [header]="alertHeader" [message]="alertMessage" [buttons]="alertButtons"
+      (didDismiss)="handleAlertDismiss()">
+    </ion-alert>
   </ion-list>
 </ion-content>

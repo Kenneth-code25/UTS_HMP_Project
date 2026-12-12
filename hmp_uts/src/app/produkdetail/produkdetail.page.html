@@ -14,7 +14,7 @@
     </ion-toolbar>
   </ion-header>
 
-  <ion-list>
+  <ion-list *ngIf="produks">
     <ion-item>
       <ion-img *ngIf="produks.url" [src]="produks.url" ></ion-img>
       <ion-img *ngIf="!produks.url" [src]="defaultImageUrl"></ion-img>

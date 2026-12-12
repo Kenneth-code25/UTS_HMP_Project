@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, signal } from '@angular/core';
 import { Products } from '../products';
 import { Router } from '@angular/router';
 @Component({
@@ -19,12 +19,27 @@ export class ProdukPage implements OnInit {
   urutkanHarga: string = "semua";
   statusStok: string = "semua";
 
-  constructor(private products: Products, private router: Router) {
+  constructor(private products: Products, private router: Router, private cdr: ChangeDetectorRef) {
   }
 
   ngOnInit() {
-    this.arrProduk = this.products.produk;
-    this.filteredProduk = this.products.produk;
+    // this.arrProduk = this.products.produk;
+
+    this.products.productList().subscribe(
+      (data)=> {
+        this.arrProduk = data;
+        this.filterProduk();
+        this.cdr.markForCheck();
+      }
+    );
+  }
+
+  ionViewWillEnter() {
+    this.products.productList().subscribe((data) => {
+      this.arrProduk = data;
+      this.filterProduk();
+      this.cdr.detectChanges();
+    })
   }
 
   filterProduk() {

@@ -15,8 +15,8 @@ import { AnimationController } from '@ionic/angular';
 export class KeranjangPage implements OnInit {
 
   constructor(
-    private keranjang: Keranjang, 
-    private products: Products, 
+    private keranjang: Keranjang,
+    private products: Products,
     private router: Router,
     private navCtrl: NavController,
     private animationCtrl: AnimationController
@@ -42,8 +42,6 @@ export class KeranjangPage implements OnInit {
   kurangJumlah(item: any) {
     if (item.jumlah > 1) {
       item.jumlah--;
-
-      
       const p = this.products.produk.find((prod: any) => prod.name === item.nama);
       if (p) p.stok++;
 
@@ -51,18 +49,15 @@ export class KeranjangPage implements OnInit {
     }
   }
 
-  
+
   hapusItem(item: any) {
-    
     const p = this.products.produk.find((prod: any) => prod.name === item.nama);
     if (p) p.stok += item.jumlah;
-
-  
-     const index = this.arrayKeranjang.indexOf(item);
-  if (index > -1) {
-    this.arrayKeranjang.splice(index, 1);
-  }
-  this.hitungTotal();
+    const index = this.arrayKeranjang.indexOf(item);
+    if (index > -1) {
+      this.arrayKeranjang.splice(index, 1);
+    }
+    this.hitungTotal();
   }
 
   hitungTotal() {
@@ -88,7 +83,7 @@ export class KeranjangPage implements OnInit {
     this.isPilihSemua = semuaTerpilih;
   }
 
- prosesBeli() {
+  prosesBeli() {
     const items = this.arrayKeranjang.filter(item => item.selected);
     if (items.length === 0) return;
 
@@ -98,7 +93,8 @@ export class KeranjangPage implements OnInit {
 
     this.navCtrl.navigateForward('/transaksi', {
       state: { items },
-      animation: customPageTransition });
+      animation: customPageTransition
+    });
   }
 
   pilihSemuaBarang() {
@@ -109,11 +105,11 @@ export class KeranjangPage implements OnInit {
   }
 
   hapusTerpilih() {
-     for (let i = this.arrayKeranjang.length - 1; i >= 0; i--) {
-    if (this.arrayKeranjang[i].selected) {
-      this.arrayKeranjang.splice(i, 1);
+    for (let i = this.arrayKeranjang.length - 1; i >= 0; i--) {
+      if (this.arrayKeranjang[i].selected) {
+        this.arrayKeranjang.splice(i, 1);
+      }
     }
-  }
-  this.hitungTotal();
+    this.hitungTotal();
   }
 }

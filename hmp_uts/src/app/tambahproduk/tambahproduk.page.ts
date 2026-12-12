@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Products } from '../products';
 import { Router } from '@angular/router';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 
 @Component({
   selector: 'app-tambahproduk',
@@ -32,16 +33,48 @@ export class TambahprodukPage implements OnInit {
   public alertButtons: any = ['OK'];
   isAlertOpen = false;
   isSuccessAlert = false;
+  base64: any
+  imageType: string = 'URL'
+
 
   constructor(private products: Products, private router: Router) { }
+
+  async captureImage() {
+    const image = await Camera.getPhoto({
+      quality: 50,
+      resultType: CameraResultType.Base64,
+      source: CameraSource.Camera,
+    });
+    const base64Image = 'data:image/png;base64,' + image.base64String;
+    this.base64 = base64Image;
+  }
 
   ngOnInit() {
     this.arr_sellPrice = this.generateNumberOptions(5000, 100000, 5000);
   }
 
   addproduk() {
-    this.products.tambahproduk(this.add_name, this.add_kategori, this.add_url, this.add_desc, this.add_buyPrice, this.add_sellPrice, this.add_stok);
-    this.router.navigate(['/produk']);
+    if (this.imageType == 'Camera') {
+      this.add_url = "https://ubaya.fun/hybrid/160424033/project_uas/images/" + this.add_name + ".png"
+      this.products.uploadImage(this.add_name, this.base64).subscribe(
+        (response: any) => {
+          if (response.result === 'success') {
+            alert("photo uploaded");
+          }
+        }
+      )
+    }
+
+    this.products.tambahproduk(this.add_name, this.add_kategori, this.add_url, this.add_desc,
+      this.add_buyPrice, this.add_sellPrice, this.add_stok).subscribe((response: any) => {
+        if (response.result === 'success') {
+          alert("successs")
+          this.router.navigate(['/produk']);
+        }
+        else {
+          alert(response.message)
+        }
+      })
   }
 
   generateNumberOptions(start: number, end: number, step: number): number[] {
@@ -91,8 +124,16 @@ export class TambahprodukPage implements OnInit {
   }
 
   cekFormatUrl() {
+    if (this.imageType === 'Camera') {
+      if (!this.base64) {
+        this.err_url = "Foto kamera wajib diambil terlebih dahulu";
+      } else {
+        this.err_url = "";
+      }
+      return;
+    }
     if (!this.add_url || this.add_url.trim() === '') {
-      this.err_url = "URL Gambar tidak boleh kosong";
+      this.err_url = "";
       return;
     }
     try {
@@ -163,7 +204,7 @@ export class TambahprodukPage implements OnInit {
     this.add_url = '';
     this.add_buyPrice = 0;
     this.add_sellPrice = 0;
-    this.add_stok=0;
+    this.add_stok = 0;
 
     this.err_name = '';
     this.err_kategori = '';

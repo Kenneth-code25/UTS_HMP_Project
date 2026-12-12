@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router'
 import { Products } from '../products';
 import { Keranjang } from '../keranjang';
@@ -9,29 +9,31 @@ import { Keranjang } from '../keranjang';
   standalone: false,
 })
 export class ProdukdetailPage implements OnInit {
-index = 0;
+id:number =0;
 buyAmount = 0;
 sisaStok=0;
-arrProduk : any[] = []
 produks : any;
 isDisabledMinus = true;
 isDisabledPlus = false;
 isDisabledAddToCart = false;
 defaultImageUrl = this.products.urldefault;
-  constructor(private route: ActivatedRoute, private products: Products, private keranjang: Keranjang) { }
+  constructor(private route: ActivatedRoute, private products: Products, private keranjang: Keranjang, private cdr: ChangeDetectorRef) { }
   ngOnInit() {
-     this.arrProduk = this.products.produk;
      this.route.params.subscribe(params => {
-     this.index = params['index']
-     this.produks = this.arrProduk[this.index];
-     if (this.produks.stok == 0) this.isDisabledAddToCart = true;
-
-     this.buyAmount=0;
-     if(this.buyAmount <= 0) this.isDisabledMinus = true;
-  });
-}
+      this.id = params['index']
+      this.products.productDetail(this.id).subscribe(
+        (data) => {
+          this.produks = data;
+          if (this.produks.stok == 0) this.isDisabledAddToCart = true;
+          this.buyAmount=0;
+          if(this.buyAmount <= 0) this.isDisabledMinus = true;
+          this.cdr.markForCheck();
+      });
+    });
+  }
+  
   minus(){
-     this.buyAmount--;
+    this.buyAmount--;
    if(this.buyAmount <= 0) this.isDisabledMinus = true;
    this.isDisabledPlus = false;
   }

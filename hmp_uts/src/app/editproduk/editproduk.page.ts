@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Products } from '../products';
 
 @Component({
@@ -12,10 +12,23 @@ export class EditprodukPage implements OnInit {
   arrProduk: any[] = [];
   defaultImageUrl = this.products.urldefault;; // URL gambar default
   chunkedProduct: any[][] = [];
-  constructor(private products: Products) { }
+  constructor(private products: Products, private cdr: ChangeDetectorRef) { }
 
   ngOnInit() {
-    this.arrProduk=this.products.produk;
+    // this.arrProduk=this.products.produk;
+    this.products.productList().subscribe(
+      (data)=> {
+        this.arrProduk = data;
+        this.cdr.markForCheck();
+      }
+    );
+  }
+
+  ionViewWillEnter() {
+    this.products.productList().subscribe((data) => {
+      this.arrProduk = data;
+      this.cdr.detectChanges();
+    })
   }
 
   chunkArray(arr: any[], chunkSize: number): any[][] {

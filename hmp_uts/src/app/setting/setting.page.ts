@@ -12,10 +12,14 @@ selectedTheme: string = 'default';
   constructor() { }
 
   ngOnInit() {
-    this.isDarkModeEnabled = document.body.classList.contains('dark');
+    const savedDark = localStorage.getItem('darkMode') === 'true';
+    this.isDarkModeEnabled = savedDark;
+    document.body.classList.toggle('dark', savedDark);
   }
 toggleDarkMode(event: any) {
     const isChecked = event.detail.checked;
+    this.isDarkModeEnabled = isChecked;
     document.body.classList.toggle('dark', isChecked);
+    localStorage.setItem('darkMode', isChecked.toString());
   }
 }

@@ -1,7 +1,7 @@
 <ion-app>
   <!-- sidebar -->
   <ion-router-outlet id="main-content"></ion-router-outlet>
-  <ion-menu contentId="main-content">
+  <ion-menu contentId="main-content" *ngIf="fullname">
     <ion-header>
       <ion-toolbar>
         <ion-title>Menu List</ion-title>
@@ -73,14 +73,20 @@
             <ion-label>Profile</ion-label>
           </ion-item>
         </ion-menu-toggle>
+
+         <ion-menu-toggle>
+          <ion-item>
+            <ion-button (click)="logout()">Logout</ion-button>
+          </ion-item>
+        </ion-menu-toggle>
       </ion-list>
     </ion-content>
   </ion-menu>
 
   <!-- bagian bawah (tabs) -->
-  <ion-router-outlet id="main-content"></ion-router-outlet>
+  <ion-router-outlet *ngIf="fullname" id="main-content"></ion-router-outlet>
 
-  <ion-tabs>
+  <ion-tabs *ngIf="fullname">
     <ion-tab-bar slot="bottom">
 
       <ion-tab-button tab="home">
@@ -100,5 +106,18 @@
 
     </ion-tab-bar>
   </ion-tabs>
+
+  <ion-content *ngIf="!fullname" class="ion-padding">
+    <img src="https://ubaya.fun/hybrid/miftah/pasta.jpg" />
+    <ion-card>
+      <ion-item>
+        <ion-input [(ngModel)]="username" label="Username" labelPlacement="floating" />
+      </ion-item>
+      <ion-item>
+        <ion-input [(ngModel)]="password" type="password" label="Password" labelPlacement="floating" />
+      </ion-item>
+      <ion-button expand="block" (click)="login()">Login</ion-button>
+    </ion-card>
+  </ion-content>
 
 </ion-app>

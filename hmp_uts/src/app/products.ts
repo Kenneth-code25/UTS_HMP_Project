@@ -1,11 +1,15 @@
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
 
 @Injectable({
-  providedIn: 'root' 
+  providedIn: 'root'
 })
 
 
 export class Products {
+  constructor(private http: HttpClient) { }
   urldefault = "https://media.istockphoto.com/id/2251833117/photo/negative-feedback-and-customer-dissatisfaction-concept.webp?a=1&b=1&s=612x612&w=0&k=20&c=VN6cx0cRGoRICP7oY0VjCCbRRnlDyOLShX9V0KIHuzk=";
   produk = [
     {
@@ -96,17 +100,83 @@ export class Products {
       hargabeli: 45000,
       hargajual: 75000,
       kategori: "Elektronik",
-      stok: 0 
+      stok: 0
     },
   ];
 
-  tambahproduk(p_name: string, p_kategori: string, p_url: string, p_description: string, p_hargabeli: number, p_hargajual: number, p_stok: number) {
-    this.produk.push({ name: p_name, kategori: p_kategori, url: p_url, description: p_description, hargabeli: p_hargabeli, hargajual: p_hargajual, stok: p_stok });
-    console.log("=== CEK SERVICE: Data Berhasil Di-push ===");
-    console.table(this.produk);
+  tambahproduk(p_name: string, p_kategori: string, p_url: string, p_description: string,
+    p_hargabeli: number, p_hargajual: number, p_stok: number) {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
+    const body = new URLSearchParams();
+    body.set('name', p_name);
+    body.set('url', p_url);
+    body.set('description', p_description);
+    body.set('hargabeli', p_hargabeli.toString());
+    body.set('hargajual', p_hargajual.toString());
+    body.set('kategori', p_kategori);
+    body.set('stok', p_stok.toString());
+    const urlEncodedData = body.toString();
+
+    return this.http.post(
+      "https://ubaya.fun/hybrid/160424033/project_uas/new_product.php", urlEncodedData, { headers });
   }
 
-getJumlahProduk(): number {
-  return this.produk.length; 
-}
+  updateproduk(p_id: number, p_name: string, p_kategori: string, p_url: string, p_description: string,
+    p_hargabeli: number, p_hargajual: number, p_stok: number) {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
+    const body = new URLSearchParams();
+    body.set('id', p_id.toString());
+    body.set('name', p_name);
+    body.set('url', p_url);
+    body.set('description', p_description);
+    body.set('hargabeli', p_hargabeli.toString());
+    body.set('hargajual', p_hargajual.toString());
+    body.set('kategori', p_kategori);
+    body.set('stok', p_stok.toString());
+    const urlEncodedData = body.toString();
+
+    return this.http.post(
+      "https://ubaya.fun/hybrid/160424033/project_uas/update_product.php", urlEncodedData, { headers });
+  }
+
+  deleteproduk(p_id: number) {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
+    const body = new URLSearchParams();
+    body.set('id', p_id.toString()); const urlEncodedData = body.toString();
+
+    return this.http.post("https://ubaya.fun/hybrid/160424033/project_uas/delete_product.php", urlEncodedData, { headers });
+  }
+
+
+  productList(): Observable<any> {
+    return this.http.get("https://ubaya.fun/hybrid/160424033/project_uas/get_product.php");
+  }
+
+  login(username: string, password: string) {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
+    const body = new URLSearchParams();
+    body.set('username', username);
+    body.set('password', password);
+    const urlEncodedData = body.toString();
+
+    return this.http.post("https://ubaya.fun/hybrid/160424033/project_uas/login.php", urlEncodedData, { headers });
+  }
+
+  uploadImage(p_name: string, p_base64: string) {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
+    const body = new URLSearchParams();
+    body.set('name', p_name.toString());
+    body.set('base64', p_base64.toString());
+    const urlEncodedData = body.toString();
+    return this.http.post("https://ubaya.fun/hybrid/160424033/project_uas/upload_image.php", urlEncodedData, { headers });
+  }
+
+
+  productDetail(id: number): Observable<any> {
+    return this.http.get("https://ubaya.fun/hybrid/160424033/project_uas/get_product_detail.php?id=" + id);
+  }
+
+  getJumlahProduk(): number {
+    return this.produk.length;
+  }
 }

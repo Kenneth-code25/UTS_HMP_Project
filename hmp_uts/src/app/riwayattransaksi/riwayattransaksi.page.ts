@@ -13,6 +13,7 @@ export class RiwayattransaksiPage implements OnInit {
   listTransaksi: any[] = [];
   selectedTransaksi: any = null;
   isModalOpen: boolean = false;
+  namaToko : string = "TOKO MAKMUR JAYA"
 
   constructor(private transaksiService: Transaksi, private animationCtrl: AnimationController) { }
 

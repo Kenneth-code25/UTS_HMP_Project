@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
+import { Products } from './products';
+import { defineCustomElements } from '@ionic/pwa-elements/loader';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +9,41 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
-  constructor() {}
+  constructor (private products: Products, private cdr: ChangeDetectorRef) {
+    this.username=localStorage.getItem("app_username") ?? ''
+    this.fullname=localStorage.getItem("app_fullname") ?? ''
+    defineCustomElements(window);
+  }
+  username:string="";
+  password:string="";
+  fullname:string="";
+
+  ngOninit() {
+    const savedDark = localStorage.getItem('darkMode') === 'true';
+    document.body.classList.toggle('dark',savedDark);
+  }
+
+   login(){
+    this.products.login(this.username,this.password).subscribe(
+     (response: any) => {
+        if(response.result==='success'){
+           alert("success")
+           this.fullname=response.fullname 
+           localStorage.setItem("app_username",this.username)
+           localStorage.setItem("app_fullname",this.fullname)
+           this.cdr.markForCheck();
+         }
+         else
+         {
+           alert(response.message)
+         }
+  });
+  }
+
+  logout() {
+    this.username=""
+    this.fullname=""
+    localStorage.removeItem("app_username")
+    localStorage.removeItem("app_fullname")
+  }
 }
