@@ -16,11 +16,14 @@ export class TransaksiPage implements OnInit {
   sudahBayar = false;
   waktuPesan = new Date();
   isAlertBayarOpen = false;
+  username: string = "";
 
   constructor(private router: Router, private transaksiService: Transaksi, private keranjangService: Keranjang,
     private products: Products) {
     const state = this.router.getCurrentNavigation()?.extras.state;
     this.items = [...(state?.['items'] ?? [])];
+    this.username = localStorage.getItem('username')|| '';
+    console.log('Isi items',this.items)
   }
 
   ngOnInit() {

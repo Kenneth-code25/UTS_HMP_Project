@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -6,6 +7,8 @@ import { Injectable } from '@angular/core';
 export class Transaksi {
   transaksiList: any[] = [];
   biayaAplikasi = 2000;
+
+  constructor(private http: HttpClient) { }
 
   getJumlahTransaksiHariIni(): number {
     const today = new Date().toDateString();
@@ -82,9 +85,9 @@ export class Transaksi {
     return this.transaksiList[index];
   }
 
-  
 
- 
+
+
   getTotalBarang(items: any[]): number {
     return items.reduce((t, i) => t + (Number(i.jumlah) || 0), 0);
   }
@@ -97,9 +100,9 @@ export class Transaksi {
     return this.getTotalHarga(items) + this.biayaAplikasi;
   }
 
- 
+
   bayar(items: any[]): any {
-    
+
     const itemsSiap = items.map(i => {
       const harga = Number(i.hargaSatuan ?? i.harga) || 0;
       const jumlah = Number(i.jumlah) || 0;
@@ -114,6 +117,32 @@ export class Transaksi {
     });
 
     return this.tambahTransaksi(itemsSiap, this.getTotalBayar(itemsSiap));
+  }
+
+  checkout(
+    p_id: string,
+    p_username: string,
+    p_totalItem: number,
+    p_biayaAplikasi: number,
+    p_subtotal: number,
+    p_totalNominal: number,
+    p_items: any[]
+  ) {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
+    const body = new URLSearchParams();
+    body.set('id', p_id);
+    body.set('username', p_username);
+    body.set('totalItem', p_totalItem.toString());
+    body.set('biayaAplikasi', p_biayaAplikasi.toString());
+    body.set('subtotal', p_subtotal.toString());
+    body.set('totalNominal', p_totalNominal.toString());
+    body.set('items', JSON.stringify(p_items));
+    const urlEncodedData = body.toString();
+    return this.http.post(
+      "https://ubaya.fun/hybrid/160424033/project_uas/new_transaction.php",
+      urlEncodedData,
+      { headers }
+    );
   }
 
 }

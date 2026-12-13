@@ -48,8 +48,9 @@ tambahKeranjang() {
   }
   this.keranjang.tambahKeKeranjang(
     this.produks,
-    this.buyAmount
+    this.buyAmount,
   );
   if (this.produks.stok == 0) this.isDisabledAddToCart = true;
+  alert('Berhasil menambahkan ke keranjang');
 }
 }

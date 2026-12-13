@@ -16,6 +16,7 @@ export class Keranjang {
     const totalHarga = produk.hargajual * jumlah;
 
     this.keranjangItems.push({
+      id: produk.id,
       nama: produk.name,
       kategori: produk.kategori,
       url: produk.url,
