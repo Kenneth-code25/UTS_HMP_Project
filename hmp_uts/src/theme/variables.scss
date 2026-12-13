@@ -55,3 +55,12 @@ body.dark {
   --ion-tab-bar-color: #b0b0b0;
   --ion-tab-bar-color-selected: #ff5252;
 }
+
+//buat warnain ketika filter by dipencet di halaman produk
+body.dark ion-alert .alert-radio-label {
+  color: #ffffff;
+}
+
+body.dark ion-alert [aria-checked="true"] .alert-radio-label {
+  color: var(--ion-color-primary) !important;
+}

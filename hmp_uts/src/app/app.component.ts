@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { Products } from './products';
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -9,7 +10,7 @@ import { defineCustomElements } from '@ionic/pwa-elements/loader';
   standalone: false,
 })
 export class AppComponent {
-  constructor (private products: Products, private cdr: ChangeDetectorRef) {
+  constructor (private products: Products, private cdr: ChangeDetectorRef, private router:Router) {
     this.username=localStorage.getItem("app_username") ?? ''
     this.fullname=localStorage.getItem("app_fullname") ?? ''
     defineCustomElements(window);
@@ -18,7 +19,7 @@ export class AppComponent {
   password:string="";
   fullname:string="";
 
-  ngOninit() {
+  ngOnInit() {
     const savedDark = localStorage.getItem('darkMode') === 'true';
     document.body.classList.toggle('dark',savedDark);
   }
@@ -31,6 +32,7 @@ export class AppComponent {
            this.fullname=response.fullname 
            localStorage.setItem("app_username",this.username)
            localStorage.setItem("app_fullname",this.fullname)
+           this.router.navigate(['/dashboard']);
            this.cdr.markForCheck();
          }
          else

@@ -15,7 +15,7 @@ export class ProdukPage implements OnInit {
   defaultImageUrl = this.products.urldefault; 
 
   kategoriAktif: string = "Semua";
-  tipeFilter: string = "";
+  tipeFilter: string = "Kategori";
   urutkanHarga: string = "semua";
   statusStok: string = "semua";
 
