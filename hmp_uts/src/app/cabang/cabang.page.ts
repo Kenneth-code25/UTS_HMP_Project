@@ -21,7 +21,7 @@ export class CabangPage {
   daftarCabang: Cabang[] = [
     { nama: 'Toko Makmur Jaya - Cabang 1', alamat: 'Jl. Raya Darmo No. 10, Surabaya',
       jam: '08.00 - 21.00', lat: -7.2905, lon: 112.7390 },
-    { nama: 'Toko Makmur Jaya - Cabang 2', alamat: 'Jl. Rungkut Madya No. 5, Surabaya',
+    { nama: 'Toko Makmur Jaya - Cabang 2', alamat: 'Jl. Rungkut Mapan Tengah, Surabaya',
       jam: '08.00 - 20.00', lat: -7.3350, lon: 112.7780 },
   ];
 
