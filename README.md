@@ -41,6 +41,9 @@ Sesuai dengan ketentuan *project*, berikut adalah daftar fitur yang telah berhas
     - Setiap transaksi dapat diklik untuk melihat detail struk belanja.
 12. **Data Dummy (Mock Data)**
     - Aplikasi sudah dilengkapi dengan minimal 10 data *dummy* produk (dengan variasi harga, stok, dan kategori) untuk keperluan pengujian pencarian dan filter.
+13. **Peta Cabang (Leaflet)**
+    - Halaman "Lokasi Cabang" menampilkan peta dengan 2 marker cabang Toko Makmur Jaya.
+    - Klik marker untuk menampilkan popup berisi nama, alamat, dan jam operasional cabang.
 
 ---
 
