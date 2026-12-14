@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router'
 import { Products } from '../products';
 import { Keranjang } from '../keranjang';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-produkdetail',
   templateUrl: './produkdetail.page.html',
@@ -16,8 +17,31 @@ produks : any;
 isDisabledMinus = true;
 isDisabledPlus = false;
 isDisabledAddToCart = false;
-defaultImageUrl = this.products.urldefault;
-  constructor(private route: ActivatedRoute, private products: Products, private keranjang: Keranjang, private cdr: ChangeDetectorRef) { }
+defaultImageUrl = '';
+
+alertButtons = [
+  {
+    text: 'Lanjut Belanja', 
+    role: 'cancel',
+    handler: () => {
+      this.router.navigate(['/produk']);
+    }
+  },
+  {
+    text: 'Cek Keranjang',
+    role: 'confirm',
+    handler: () => {
+      this.keranjang.setCheckIdDariProduk(this.produks.id)
+      this.router.navigate(['/keranjang']);
+    }
+  }
+];
+
+  constructor(private route: ActivatedRoute, private products: Products, private keranjang: Keranjang, 
+    private cdr: ChangeDetectorRef, private router: Router) { 
+      this.defaultImageUrl = this.products.urldefault;
+    }
+
   ngOnInit() {
      this.route.params.subscribe(params => {
       this.id = params['index']
@@ -51,6 +75,7 @@ tambahKeranjang() {
     this.buyAmount,
   );
   if (this.produks.stok == 0) this.isDisabledAddToCart = true;
-  alert('Berhasil menambahkan ke keranjang');
 }
+
+
 }

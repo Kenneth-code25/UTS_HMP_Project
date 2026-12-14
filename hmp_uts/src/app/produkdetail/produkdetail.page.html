@@ -16,7 +16,7 @@
 
   <ion-list *ngIf="produks">
     <ion-item>
-      <ion-img *ngIf="produks.url" [src]="produks.url" ></ion-img>
+      <ion-img *ngIf="produks.url" [src]="produks.url"></ion-img>
       <ion-img *ngIf="!produks.url" [src]="defaultImageUrl"></ion-img>
     </ion-item>
     <ion-item>
@@ -43,9 +43,7 @@
         Amount
       </ion-text>
 
-        <ion-button
-        size="small"
-        (click)="minus()" [disabled] = "isDisabledMinus">
+      <ion-button size="small" (click)="minus()" [disabled]="isDisabledMinus">
         <ion-icon name="remove-outline"></ion-icon>
       </ion-button>
 
@@ -53,17 +51,18 @@
         {{ buyAmount }}
       </ion-text>
 
-      <ion-button
-        size="small"
-        (click)="plus()" [disabled] = "isDisabledPlus">
+      <ion-button size="small" (click)="plus()" [disabled]="isDisabledPlus">
         <ion-icon name="add-outline"></ion-icon>
       </ion-button>
-      </ion-item >
+    </ion-item>
 
-    <ion-button class="btnAddKeranjang"type="submit" expand="block" (click)="tambahKeranjang()" [disabled] = "isDisabledAddToCart">
+    <ion-button id='btnTambahKeranjang' class="btnAddKeranjang" type="submit" expand="block" (click)="tambahKeranjang()"
+      [disabled]="isDisabledAddToCart">
       <ion-icon class="icon-btnAddKeranjang" name="add" slot="start"></ion-icon>
-       Keranjang
+      Keranjang
     </ion-button>
+    <ion-alert trigger="btnTambahKeranjang" header="Berhasil menambahkan ke Keranjang" message="Produk berhasil ditambahkan ke Keranjang"
+      [buttons]="alertButtons"></ion-alert>
   </ion-list>
 
 </ion-content>

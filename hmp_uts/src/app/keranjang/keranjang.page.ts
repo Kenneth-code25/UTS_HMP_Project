@@ -1,10 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Keranjang } from '../keranjang';
 import { Products } from '../products';
 import { Router } from '@angular/router';
-import { NavController } from '@ionic/angular';
 import { customPageTransition } from '../page-animations';
-import { AnimationController } from '@ionic/angular';
 
 @Component({
   selector: 'app-keranjang',
@@ -16,10 +14,8 @@ export class KeranjangPage implements OnInit {
 
   constructor(
     private keranjang: Keranjang,
-    private products: Products,
     private router: Router,
-    private navCtrl: NavController,
-    private animationCtrl: AnimationController
+    private cdr: ChangeDetectorRef
   ) { }
 
   arrayKeranjang: any[] = [];
@@ -29,30 +25,50 @@ export class KeranjangPage implements OnInit {
   isAlertHapusOpen = false;
 
   ngOnInit() {
-    this.arrayKeranjang = this.keranjang.keranjangItems;
+    this.refreshHalaman();
+    this.cdr.detectChanges();
+  }
+
+  ionViewWillEnter() {
+    this.refreshHalaman();
+    this.cdr.detectChanges();
+  }
+
+  refreshHalaman() {
+    this.arrayKeranjang = this.keranjang.getKeranjang();
+
+    if (this.keranjang.checkIdDariProduk !== null) {
+      for (let i = 0; i < this.arrayKeranjang.length; i++) {
+        if (Number(this.arrayKeranjang[i].id_produk) === this.keranjang.checkIdDariProduk) {
+          this.arrayKeranjang[i].selected = true;
+        }
+      }
+      // Reset kembali agar tidak otomatis tercentang terus saat buka keranjang lewat drawer
+      this.keranjang.checkIdDariProduk = null;
+    }
+
     this.hitungTotal();
   }
 
   tambahJumlah(item: any) {
-    item.jumlah++;
-    this.hitungTotal();
+    if (item.jumlah < item.stok) {
+      item.jumlah++;
+      this.hitungTotal();
+      this.keranjang.simpanKeranjang(); //buat nyimpen ke lokalStoragenya keranjang
+    }
   }
 
 
   kurangJumlah(item: any) {
     if (item.jumlah > 1) {
       item.jumlah--;
-      const p = this.products.produk.find((prod: any) => prod.name === item.nama);
-      if (p) p.stok++;
-
       this.hitungTotal();
+      this.keranjang.simpanKeranjang(); //buat nyimpen ke lokalStoragenya keranjang
     }
   }
 
 
   hapusItem(item: any) {
-    const p = this.products.produk.find((prod: any) => prod.name === item.nama);
-    if (p) p.stok += item.jumlah;
     const index = this.arrayKeranjang.indexOf(item);
     if (index > -1) {
       this.arrayKeranjang.splice(index, 1);
@@ -94,10 +110,7 @@ export class KeranjangPage implements OnInit {
     this.keranjang.simpanKeranjang();
     this.hitungTotal();
 
-    this.navCtrl.navigateForward('/transaksi', {
-      state: { items },
-      animation: customPageTransition
-    });
+    this.router.navigate(['/transaksi']);
   }
 
   pilihSemuaBarang() {
@@ -108,11 +121,15 @@ export class KeranjangPage implements OnInit {
   }
 
   hapusTerpilih() {
-    for (let i = this.arrayKeranjang.length - 1; i >= 0; i--) {
-      if (this.arrayKeranjang[i].selected) {
-        this.arrayKeranjang.splice(i, 1);
+    let sisaKeranjang: any[] = [];
+    for (let i = 0; i < this.arrayKeranjang.length; i++) {
+      // Jika TIDAK dipilih (selected = false), pertahankan di keranjang
+      if (!this.arrayKeranjang[i].selected) {
+        sisaKeranjang.push(this.arrayKeranjang[i]);
       }
     }
+    this.arrayKeranjang = sisaKeranjang;
+    this.keranjang.keranjangItems = sisaKeranjang; // Penting agar simpanKeranjang() di dalam hitungTotal() ikut ter-update
     this.hitungTotal();
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Transaksi } from '../transaksi';
 import { Keranjang } from '../keranjang';
@@ -19,17 +19,26 @@ export class TransaksiPage implements OnInit {
   username: string = "";
 
   constructor(private router: Router, private transaksiService: Transaksi, private keranjangService: Keranjang,
-    private products: Products) {
-    const state = this.router.getCurrentNavigation()?.extras.state;
-    this.items = [...(state?.['items'] ?? this.keranjangService.pendingCheckoutItems)];
-    this.username = localStorage.getItem('username')|| '';
-    console.log('Isi items',this.items)
-  }
+    private products: Products, private cdr: ChangeDetectorRef) { }
 
   ngOnInit() {
+    this.items = this.keranjangService.pendingCheckoutItems;
+    this.username = localStorage.getItem('username') || '';
+    console.log('Isi items', this.items)
     if (this.items.length === 0) {
       this.router.navigate(['/keranjang'], { replaceUrl: true });
     }
+    this.cdr.detectChanges();
+  }
+
+  ionViewWillEnter() {
+    this.items = this.keranjangService.pendingCheckoutItems;
+    this.username = localStorage.getItem('username') || '';
+    console.log('Isi items', this.items)
+    if (this.items.length === 0) {
+      this.router.navigate(['/keranjang'], { replaceUrl: true });
+    }
+    this.cdr.detectChanges();
   }
 
   get biayaAplikasi() { return this.transaksiService.biayaAplikasi; }
