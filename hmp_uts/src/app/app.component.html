@@ -67,6 +67,14 @@
             <ion-label>Riwayat Transaksi</ion-label>
           </ion-item>
         </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/cabang" (click)="menuAccordion.value = undefined" routerLinkActive="menu-aktif">
+            <ion-icon name="location-outline" slot="start"></ion-icon>
+            <ion-label>Lokasi Cabang</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
         <ion-menu-toggle>
           <ion-item routerLink="/profile" (click)="menuAccordion.value = undefined" routerLinkActive="menu-aktif">
             <ion-icon name="person-outline" slot="start"></ion-icon>
