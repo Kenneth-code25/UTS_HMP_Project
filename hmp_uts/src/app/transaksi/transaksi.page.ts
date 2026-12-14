@@ -21,7 +21,7 @@ export class TransaksiPage implements OnInit {
   constructor(private router: Router, private transaksiService: Transaksi, private keranjangService: Keranjang,
     private products: Products) {
     const state = this.router.getCurrentNavigation()?.extras.state;
-    this.items = [...(state?.['items'] ?? [])];
+    this.items = [...(state?.['items'] ?? this.keranjangService.pendingCheckoutItems)];
     this.username = localStorage.getItem('username')|| '';
     console.log('Isi items',this.items)
   }
@@ -40,6 +40,7 @@ export class TransaksiPage implements OnInit {
   bayar() {
     this.nota = this.transaksiService.bayar(this.items);
     this.keranjangService.hapusItemDibayar(this.items);
+    this.keranjangService.hapusCheckout();
     this.items.forEach(i => {
       const produk = this.products.produk.find((p: any) => p.name === i.nama);
       if (produk) {

@@ -81,14 +81,17 @@ export class KeranjangPage implements OnInit {
     this.totalBelanja = total;
     this.totalJumlahBarang = jumlahItem;
     this.isPilihSemua = semuaTerpilih;
+    this.keranjang.simpanKeranjang();
   }
 
   prosesBeli() {
     const items = this.arrayKeranjang.filter(item => item.selected);
     if (items.length === 0) return;
 
+    this.keranjang.simpanCheckout(items);
     this.arrayKeranjang = this.arrayKeranjang.filter(item => !item.selected);
     this.keranjang.keranjangItems = this.arrayKeranjang;
+    this.keranjang.simpanKeranjang();
     this.hitungTotal();
 
     this.navCtrl.navigateForward('/transaksi', {
