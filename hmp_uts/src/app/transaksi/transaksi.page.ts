@@ -47,16 +47,42 @@ export class TransaksiPage implements OnInit {
   get totalBayar() { return this.transaksiService.getTotalBayar(this.items); }
 
   bayar() {
-    this.nota = this.transaksiService.bayar(this.items);
-    this.keranjangService.hapusItemDibayar(this.items);
-    this.keranjangService.hapusCheckout();
-    this.items.forEach(i => {
-      const produk = this.products.produk.find((p: any) => p.name === i.nama);
-      if (produk) {
-        produk.stok = Math.max(0, produk.stok - i.jumlah);
-      }
-    });
-    this.sudahBayar = true;
+    this.transaksiService.tambahTransaksi(this.items, this.totalBayar)
+      .subscribe((res: any) => {
+        if (res.result === 'success') {
+          // 1. Susun data nota sesuai properti yang dipakai di transaksi.page.html
+          this.nota = {
+            id: res.id,
+            tanggal: new Date(),
+            totalItem: this.totalBarang,
+            totalNominal: this.totalBayar,
+            items: this.items.map(i => ({
+              nama: i.nama,
+              jumlah: i.jumlah,
+              harga: i.hargaSatuan,
+              totalHarga: i.hargaSatuan * i.jumlah
+            }))
+          };
+
+          // 2. Bersihkan keranjang & checkout sementara
+          this.keranjangService.hapusItemDibayar(this.items);
+          this.keranjangService.hapusCheckout();
+
+          // 3. Update tampilan stok lokal di memori Angular
+          this.items.forEach(i => {
+            const produk = this.products.produk.find((p: any) => p.name === i.nama);
+            if (produk) {
+              produk.stok = Math.max(0, produk.stok - i.jumlah);
+            }
+          });
+
+          // 4. Ubah tampilan halaman menjadi mode nota sudah dibayar
+          this.sudahBayar = true;
+          this.cdr.detectChanges();
+        } else {
+          alert('Gagal menyimpan transaksi: ' + res.message);
+        }
+      });
   }
 
   kembaliBelanja() {

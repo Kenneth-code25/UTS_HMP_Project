@@ -55,26 +55,24 @@ export class Transaksi {
   }
 
   tambahTransaksi(items: any[], totalNominal: number): any {
-    const now = new Date();
-    const id = 'TRX-' + now.getFullYear() +
-      String(now.getMonth() + 1).padStart(2, '0') +
-      String(now.getDate()).padStart(2, '0') + '-' +
-      String(this.transaksiList.length + 1).padStart(3, '0');
-
+    const username = localStorage.getItem('app_username') || 'guest';
     const totalItem = items.reduce((acc, item) => acc + (Number(item.jumlah) || 0), 0);
+    const subtotal = totalNominal - this.biayaAplikasi;
 
-    const newTrx = {
-      id: id,
-      tanggal: now,
-      items: [...items],
-      totalItem: totalItem,
-      biayaAplikasi: this.biayaAplikasi,
-      subtotal: totalNominal - this.biayaAplikasi,
-      totalNominal: totalNominal
-    };
+    const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
+    const body = new URLSearchParams();
+    body.set('username', username);
+    body.set('totalItem', totalItem.toString());
+    body.set('biayaAplikasi', this.biayaAplikasi.toString());
+    body.set('subtotal', subtotal.toString());
+    body.set('totalNominal', totalNominal.toString());
+    body.set('items', JSON.stringify(items));
 
-    this.transaksiList.unshift(newTrx);
-    return newTrx;
+    return this.http.post(
+      "https://ubaya.fun/hybrid/160424033/project_uas/new_transaction.php",
+      body.toString(),
+      { headers }
+    );
   }
 
   getTransaksiList(): any[] {
@@ -84,9 +82,6 @@ export class Transaksi {
   getTransaksiDetail(index: number): any {
     return this.transaksiList[index];
   }
-
-
-
 
   getTotalBarang(items: any[]): number {
     return items.reduce((t, i) => t + (Number(i.jumlah) || 0), 0);
@@ -118,31 +113,4 @@ export class Transaksi {
 
     return this.tambahTransaksi(itemsSiap, this.getTotalBayar(itemsSiap));
   }
-
-  checkout(
-    p_id: string,
-    p_username: string,
-    p_totalItem: number,
-    p_biayaAplikasi: number,
-    p_subtotal: number,
-    p_totalNominal: number,
-    p_items: any[]
-  ) {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
-    const body = new URLSearchParams();
-    body.set('id', p_id);
-    body.set('username', p_username);
-    body.set('totalItem', p_totalItem.toString());
-    body.set('biayaAplikasi', p_biayaAplikasi.toString());
-    body.set('subtotal', p_subtotal.toString());
-    body.set('totalNominal', p_totalNominal.toString());
-    body.set('items', JSON.stringify(p_items));
-    const urlEncodedData = body.toString();
-    return this.http.post(
-      "https://ubaya.fun/hybrid/160424033/project_uas/new_transaction.php",
-      urlEncodedData,
-      { headers }
-    );
-  }
-
 }

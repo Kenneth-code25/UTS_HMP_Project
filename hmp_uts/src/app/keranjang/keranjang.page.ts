@@ -43,8 +43,6 @@ export class KeranjangPage implements OnInit {
           this.arrayKeranjang[i].selected = true;
         }
       }
-      // Reset kembali agar tidak otomatis tercentang terus saat buka keranjang lewat drawer
-      this.keranjang.checkIdDariProduk = null;
     }
 
     this.hitungTotal();
