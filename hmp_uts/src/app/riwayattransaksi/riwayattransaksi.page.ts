@@ -1,7 +1,8 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Transaksi } from '../transaksi';
 import { AnimationController } from '@ionic/angular';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-riwayattransaksi',
@@ -9,16 +10,33 @@ import { AnimationController } from '@ionic/angular';
   styleUrls: ['./riwayattransaksi.page.scss'],
   standalone: false,
 })
-export class RiwayattransaksiPage implements OnInit {
+export class RiwayattransaksiPage {
   listTransaksi: any[] = [];
   selectedTransaksi: any = null;
   isModalOpen: boolean = false;
-  namaToko : string = "TOKO MAKMUR JAYA"
+  namaToko: string = "TOKO MAKMUR JAYA"
+  isLoadingDetail: boolean = false;
+  detailError: string = '';
 
-  constructor(private transaksiService: Transaksi, private animationCtrl: AnimationController) { }
+  constructor(private transaksiService: Transaksi, private animationCtrl: AnimationController,
+    private cdr: ChangeDetectorRef
+  ) { }
 
-  ngOnInit() {
-    this.listTransaksi = this.transaksiService.getTransaksiList();
+
+
+  ionViewWillEnter() {
+    this.transaksiService.getAllTransaksi().subscribe({
+      next: (data: any) => {
+        console.log('Data API:', data);
+
+        this.listTransaksi = Array.isArray(data) ? data : [];
+        this.cdr.detectChanges();
+        console.log('Jumlah transaksi:', this.listTransaksi.length);
+      },
+      error: (error: any) => {
+        console.error('Gagal mengambil transaksi:', error);
+      }
+    });
   }
 
   get totalAkumulasiTransaksi(): number {
@@ -30,13 +48,34 @@ export class RiwayattransaksiPage implements OnInit {
   }
 
   bukaDetail(trx: any) {
-    this.selectedTransaksi = trx;
+    this.selectedTransaksi = null;
     this.isModalOpen = true;
+    this.isLoadingDetail = true;  
+    this.detailError = ''
+    this.transaksiService.transactionDetail(trx.id).subscribe(
+      (data: any) => {
+        this.isLoadingDetail = false;
+
+        if (data.result === 'error') {
+          this.detailError = data.message;
+          return;
+        }
+        this.selectedTransaksi = data;
+        this.cdr.detectChanges();
+      },
+      (error: any) => {
+        this.isLoadingDetail = false;
+        this.detailError = 'Gagal mengambil detail transaksi dari server.';
+        console.error(error);
+      }
+    );
   }
 
   tutupDetail() {
     this.isModalOpen = false;
     this.selectedTransaksi = null;
+    this.isLoadingDetail = false;
+    this.detailError = '';
   }
 
   formatRupiah(nilai: number): string {

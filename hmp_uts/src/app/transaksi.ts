@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -112,5 +113,19 @@ export class Transaksi {
     });
 
     return this.tambahTransaksi(itemsSiap, this.getTotalBayar(itemsSiap));
+  }
+  transactionDetail(id: string): Observable<any> {
+    return this.http.get(
+      "https://ubaya.fun/hybrid/160424033/project_uas/transaction_detail.php?id=" + id
+    );
+  }
+  getAllTransaksi(): Observable<any> {
+    const username = localStorage.getItem('app_username');
+    const body = new URLSearchParams();
+    body.set('username', username || '');
+    const urlEncodedData = body.toString();
+    console.log('Username yang dikirim:', username);
+    return this.http.get(
+      "https://ubaya.fun/hybrid/160424033/project_uas/get_transaction.php?" + urlEncodedData);
   }
 }
