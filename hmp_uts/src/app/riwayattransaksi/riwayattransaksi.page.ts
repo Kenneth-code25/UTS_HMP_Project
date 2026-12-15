@@ -14,7 +14,6 @@ export class RiwayattransaksiPage {
   listTransaksi: any[] = [];
   selectedTransaksi: any = null;
   isModalOpen: boolean = false;
-  namaToko: string = "TOKO MAKMUR JAYA"
   isLoadingDetail: boolean = false;
   detailError: string = '';
 

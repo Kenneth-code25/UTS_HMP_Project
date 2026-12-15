@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router'
 import { Products } from '../products';
+import { Dexieservice } from '../dexieservice';
 
 @Component({
   selector: 'app-formedit',
@@ -24,20 +25,39 @@ export class FormeditPage implements OnInit {
     hargabeli: false, hargajual: false, stok: false,
   };
 
-  constructor(private route: ActivatedRoute, private router: Router, private products: Products, private cdr: ChangeDetectorRef) {
+  constructor(private route: ActivatedRoute, private router: Router, private products: Products,
+    private cdr: ChangeDetectorRef, private dex: Dexieservice) {
     this.defaultImageUrl = this.products.urldefault;
   }
 
   ngOnInit() {
     this.arr_sellPrice = this.generateNumberOptions(5000, 100000, 5000);
-    this.route.params.subscribe(params => {
-      this.id = params['index']
+    this.route.params.subscribe(async params => {
+      this.id = params['index'];
+
+      const cache = await this.dex.getItemById(this.id);
+      if (cache) {
+        this.produks = cache;
+        this.cdr.detectChanges();
+      }
+
       this.products.productDetail(this.id).subscribe(
-        (data) => {
+        async (data) => {
           this.produks = data;
           this.cdr.markForCheck();
+
+          await this.dex.addItem(
+            this.produks.id,
+            this.produks.name,
+            this.produks.url,
+            this.produks.description,
+            this.produks.hargabeli,
+            this.produks.hargajual,
+            this.produks.kategori,
+            this.produks.stok
+          );
         }
-      )
+      );
     });
   }
 

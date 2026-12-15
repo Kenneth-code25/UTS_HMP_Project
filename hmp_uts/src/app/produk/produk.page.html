@@ -30,6 +30,19 @@
     </ion-toolbar>
   </ion-header>
 
+  <div *ngIf="isLoading" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memuat daftar produk...</p>
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="ion-text-center ion-padding">
+    <ion-text color="danger">
+      <p>{{ errorMessage }}</p>
+    </ion-text>
+    <ion-button size="small" (click)="loadProducts()">Coba Lagi</ion-button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage">
   <ion-segment *ngIf="tipeFilter === 'Kategori'" [(ngModel)]="kategoriAktif" (ionChange)="filterProduk()" scrollable="true">
     <ion-segment-button value="Semua">
       <ion-label>Semua</ion-label>
@@ -101,4 +114,5 @@
       </ion-col>
     </ion-row>
   </ion-grid>
+  </div>
 </ion-content>
