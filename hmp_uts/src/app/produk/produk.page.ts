@@ -1,6 +1,8 @@
 import { ChangeDetectorRef, Component, OnInit, signal } from '@angular/core';
 import { Products } from '../products';
 import { Router } from '@angular/router';
+import { Dexieservice, MyProduct } from '../dexieservice';
+import Dexie from 'dexie';
 @Component({
   selector: 'app-produk',
   templateUrl: './produk.page.html',
@@ -9,37 +11,59 @@ import { Router } from '@angular/router';
 })
 export class ProdukPage implements OnInit {
 
-  arrProduk: any[] = [];
+  arrProduk: MyProduct[] = [];
   filteredProduk: any[] = [];
   searchProduk: string = '';
-  defaultImageUrl = this.products.urldefault; 
+  defaultImageUrl = this.products.urldefault;
 
   kategoriAktif: string = "Semua";
   tipeFilter: string = "Kategori";
   urutkanHarga: string = "semua";
   statusStok: string = "semua";
 
-  constructor(private products: Products, private router: Router, private cdr: ChangeDetectorRef) {
+  constructor(private products: Products, private router: Router, private cdr: ChangeDetectorRef, private dex: Dexieservice) {
   }
 
   ngOnInit() {
-    // this.arrProduk = this.products.produk;
-
-    this.products.productList().subscribe(
-      (data)=> {
-        this.arrProduk = data;
-        this.filterProduk();
-        this.cdr.markForCheck();
-      }
-    );
   }
 
   ionViewWillEnter() {
-    this.products.productList().subscribe((data) => {
+    this.loadProducts();
+  }
+
+  async loadProducts() {
+    try {
+      const cache = await this.dex.getAllItems();
+      if (cache.length > 0) {
+        this.arrProduk = cache;
+        this.arrProduk.sort((a, b) => Number(a.id) - Number(b.id)); //dikasi sort supaya tampilan produk pas offline sama dengan pas online
+        this.filterProduk();
+        this.cdr.detectChanges();
+      }
+    } catch (error) {
+      console.error('Error fetching items:', error);
+    }
+
+    this.products.productList().subscribe(async (data) => {
       this.arrProduk = data;
+      this.arrProduk.sort((a, b) => Number(a.id) - Number(b.id)); //dikasi sort supaya tampilan produk pas online sama dengan pas offline
       this.filterProduk();
       this.cdr.detectChanges();
-    })
+
+      await this.dex.dexieProduct.clear();
+      for (const item of data) {
+        await this.dex.addItem(
+          item.id,
+          item.name,
+          item.url,
+          item.description,
+          item.hargabeli,
+          item.hargajual,
+          item.kategori,
+          item.stok
+        );
+      }
+    }); 
   }
 
   filterProduk() {
@@ -65,19 +89,19 @@ export class ProdukPage implements OnInit {
     this.filteredProduk = hasilSementara;
 
     if (this.tipeFilter === 'Harga Beli') {
-        if (this.urutkanHarga === 'termurah') {
-          this.filteredProduk.sort((a, b) => a.hargabeli - b.hargabeli);
-        } 
-        else if (this.urutkanHarga === 'termahal'){
-          this.filteredProduk.sort((a, b) => b.hargabeli - a.hargabeli);
-        }
+      if (this.urutkanHarga === 'termurah') {
+        this.filteredProduk.sort((a, b) => a.hargabeli - b.hargabeli);
+      }
+      else if (this.urutkanHarga === 'termahal') {
+        this.filteredProduk.sort((a, b) => b.hargabeli - a.hargabeli);
+      }
     }
     else if (this.tipeFilter === 'Harga Jual') {
-        if (this.urutkanHarga === 'termurah') {
-          this.filteredProduk.sort((a, b) =>a.hargajual - b.hargajual);
-        } else if (this.urutkanHarga === 'termahal') {
-          this.filteredProduk.sort((a, b) => b.hargajual - a.hargajual);
-        }
+      if (this.urutkanHarga === 'termurah') {
+        this.filteredProduk.sort((a, b) => a.hargajual - b.hargajual);
+      } else if (this.urutkanHarga === 'termahal') {
+        this.filteredProduk.sort((a, b) => b.hargajual - a.hargajual);
+      }
     };
   }
   onTipeFilterChange() {

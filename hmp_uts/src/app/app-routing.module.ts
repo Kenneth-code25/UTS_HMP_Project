@@ -6,11 +6,11 @@ const routes: Routes = [
     path: 'home ',
     loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
   },
-  {
-    path: '',
-    redirectTo: 'dashboard',
-    pathMatch: 'full'
-  },
+  // {
+  //   path: '',
+  //   redirectTo: 'dashboard',
+  //   pathMatch: 'full'
+  // },
   {
     path: 'dashboard',
     loadChildren: () => import('./dashboard/dashboard.module').then( m => m.DashboardPageModule)
@@ -58,7 +58,8 @@ const routes: Routes = [
   {
     path: 'riwayattransaksi',
     loadChildren: () => import('./riwayattransaksi/riwayattransaksi.module').then( m => m.RiwayattransaksiPageModule)
-  },  {
+  },
+  {
     path: 'cabang',
     loadChildren: () => import('./cabang/cabang.module').then( m => m.CabangPageModule)
   }

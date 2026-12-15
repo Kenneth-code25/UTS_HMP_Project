@@ -1,5 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Products } from '../products';
+import { Dexieservice, MyProduct } from '../dexieservice';
 
 @Component({
   selector: 'app-editproduk',
@@ -9,26 +10,49 @@ import { Products } from '../products';
 })
 export class EditprodukPage implements OnInit {
 
-  arrProduk: any[] = [];
+  arrProduk: MyProduct[] = [];
   defaultImageUrl = this.products.urldefault;; // URL gambar default
   chunkedProduct: any[][] = [];
-  constructor(private products: Products, private cdr: ChangeDetectorRef) { }
+  constructor(private products: Products, private cdr: ChangeDetectorRef, private dex: Dexieservice) { }
 
   ngOnInit() {
-    // this.arrProduk=this.products.produk;
-    this.products.productList().subscribe(
-      (data)=> {
-        this.arrProduk = data;
-        this.cdr.markForCheck();
-      }
-    );
   }
 
   ionViewWillEnter() {
-    this.products.productList().subscribe((data) => {
+    this.loadProducts();
+  }
+
+  async loadProducts() {
+    try {
+      const cache = await this.dex.getAllItems();
+      if (cache.length > 0) {
+        this.arrProduk = cache;
+        this.arrProduk.sort((a, b) => Number(a.id) - Number(b.id)); //dikasi sort supaya tampilan produk pas offline sama dengan pas online
+        this.cdr.detectChanges();
+      }
+    } catch (error) {
+      console.error('Error fetching items:', error);
+    }
+
+    this.products.productList().subscribe(async (data) => {
       this.arrProduk = data;
+      this.arrProduk.sort((a, b) => Number(a.id) - Number(b.id)); //dikasi sort supaya tampilan produk pas online sama dengan pas offline
       this.cdr.detectChanges();
-    })
+
+      await this.dex.dexieProduct.clear();
+      for (const item of data) {
+        await this.dex.addItem(
+          item.id,
+          item.name,
+          item.url,
+          item.description,
+          item.hargabeli,
+          item.hargajual,
+          item.kategori,
+          item.stok
+        );
+      }
+    });
   }
 
   chunkArray(arr: any[], chunkSize: number): any[][] {

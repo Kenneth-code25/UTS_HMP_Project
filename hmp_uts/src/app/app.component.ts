@@ -45,7 +45,9 @@ export class AppComponent {
   logout() {
     this.username=""
     this.fullname=""
+    this.password=""
     localStorage.removeItem("app_username")
     localStorage.removeItem("app_fullname")
+    this.router.navigate(['/'], { replaceUrl: true }); //dikasi replace url agar parameter dashboard nya ttp hilang saat di back
   }
 }
