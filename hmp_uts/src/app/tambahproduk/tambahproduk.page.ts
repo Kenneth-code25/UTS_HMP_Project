@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Products } from '../products';
 import { Router } from '@angular/router';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
@@ -37,29 +37,64 @@ export class TambahprodukPage implements OnInit {
   imageType: string = 'URL'
 
 
-  constructor(private products: Products, private router: Router) { }
+  //variable untuk toast
+  isToastOpen: boolean = false;
+  toastMessage: string = '';
+  toastColor: string = 'danger';
+
+
+  constructor(private products: Products, private router: Router, private cdr: ChangeDetectorRef) { }
 
   async captureImage() {
-    const image = await Camera.getPhoto({
-      quality: 50,
-      resultType: CameraResultType.Base64,
-      source: CameraSource.Camera,
-    });
-    const base64Image = 'data:image/png;base64,' + image.base64String;
-    this.base64 = base64Image;
+    try {
+      const image = await Camera.getPhoto({
+        quality: 50,
+        resultType: CameraResultType.Base64,
+        source: CameraSource.Camera,
+      });
+      const base64Image: string = 'data:image/png;base64,' + image.base64String;
+      this.base64 = base64Image;
+
+    } catch (error: any) {
+      const statusIzin = await Camera.checkPermissions();
+      if (statusIzin.camera === 'denied') {
+        this.munculkanToast(
+          'Akses kamera ditolak. Aktifkan izin kamera di pengaturan perangkat/browser.',
+          'danger'
+        );
+        return;
+      }
+      let pesanError: string = '';
+      if (error && error.message) {
+        pesanError = error.message.toLowerCase();
+      }
+      if (pesanError.includes('cancel')) {
+        this.munculkanToast('Pengambilan foto dibatalkan.', 'warning');
+      } else {
+        this.munculkanToast('Gagal membuka kamera. Pastikan perangkat memiliki kamera.', 'danger');
+      }
+    }
   }
 
   ngOnInit() {
     this.arr_sellPrice = this.generateNumberOptions(5000, 100000, 5000);
   }
 
+  ionViewWillEnter() {
+    this.clearAll();
+  }
+
   addproduk() {
+    if (!navigator.onLine) { //navigator ini objek bawaan browser (kyk window) yg menyimpan informasi ttg status browser (true = online, false = offline)
+      this.munculkanToast('Tidak ada koneksi internet. Gagal menambah produk.', 'danger');
+      return;
+    }
     if (this.imageType == 'Camera') {
       this.add_url = "https://ubaya.fun/hybrid/160424033/project_uas/images/" + this.add_name + ".png"
       this.products.uploadImage(this.add_name, this.base64).subscribe(
         (response: any) => {
           if (response.result === 'success') {
-            alert("photo uploaded");
+            this.munculkanToast('Photo uploaded', 'success');
           }
         }
       )
@@ -68,13 +103,32 @@ export class TambahprodukPage implements OnInit {
     this.products.tambahproduk(this.add_name, this.add_kategori, this.add_url, this.add_desc,
       this.add_buyPrice, this.add_sellPrice, this.add_stok).subscribe((response: any) => {
         if (response.result === 'success') {
-          alert("successs")
+          this.munculkanToast('Produk berhasil ditambahkan!', 'success');
           this.router.navigate(['/produk']);
         }
         else {
-          alert(response.message)
+          this.munculkanToast(response.message || 'Gagal menambahkan produk ke server.', 'danger');
         }
-      })
+      },
+        (error: any) => {
+          if (error.status === 0) {
+            this.munculkanToast('Gagal terhubung ke server. Periksa koneksi internet.', 'danger');
+          } else if (error.status === 404) {
+            this.munculkanToast('Endpoint tambah produk tidak ditemukan (404).', 'danger');
+          } else if (error.status >= 500) {
+            this.munculkanToast('Terjadi kesalahan pada server (500).', 'danger');
+          } else {
+            this.munculkanToast('Terjadi kesalahan saat menyimpan produk.', 'danger');
+          }
+        }
+      );
+  }
+
+  munculkanToast(pesan: string, warna: string) {
+    this.toastMessage = pesan;
+    this.toastColor = warna;
+    this.isToastOpen = true;
+    this.cdr.detectChanges();
   }
 
   generateNumberOptions(start: number, end: number, step: number): number[] {
@@ -181,19 +235,22 @@ export class TambahprodukPage implements OnInit {
       this.alertMessage = "Semua bagian form WAJIB DIISI !";
       this.isSuccessAlert = false;
     }
-    else {
+    else if (navigator.onLine) {
       this.alertHeader = "Menambahkan Produk";
       this.alertMessage = "Berhasil menambahkan produk baru";
       this.isSuccessAlert = true;
+      this.isAlertOpen = true;
     }
-    this.isAlertOpen = true;
+    else {
+      this.isAlertOpen = false;
+      this.munculkanToast('Tidak ada koneksi internet. Gagal menambah produk.', 'danger');
+    }
   }
 
   handleAlertDismiss() {
     this.isAlertOpen = false;
     if (this.isSuccessAlert) {
       this.addproduk();
-      this.clearAll();
     }
   }
 

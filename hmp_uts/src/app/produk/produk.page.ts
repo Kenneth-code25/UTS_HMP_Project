@@ -3,7 +3,6 @@ import { Products } from '../products';
 import { Router } from '@angular/router';
 import { Dexieservice, MyProduct } from '../dexieservice';
 import Dexie from 'dexie';
-import { ToastController } from '@ionic/angular';
 @Component({
   selector: 'app-produk',
   templateUrl: './produk.page.html',
@@ -25,11 +24,17 @@ export class ProdukPage implements OnInit, OnDestroy {
   isLoading: boolean = false;
   errorMessage: string = '';
 
-  constructor(private products: Products, private router: Router, private cdr: ChangeDetectorRef, 
-    private dex: Dexieservice, private toastCtrl: ToastController) {
+  //variable untuk toast
+  isToastOpen: boolean = false;
+  toastMessage: string = '';
+  toastColor: string = 'danger';
+
+  constructor(private products: Products, private router: Router, private cdr: ChangeDetectorRef,
+    private dex: Dexieservice) {
   }
 
-  private onOnlineHandler = async () => {
+  //dikasi async dan await karena aplikasi menunggu proses ambil data produk terbaru dari server selesai dulu
+  private onOnlineHandler = async () => { // dikasi => supaya memastikan this merujuk ke Produk.page bukan window
     await this.loadProducts();
     this.tampilkanToast('Koneksi kembali online. Data produk diperbarui.', 'success');
   };
@@ -38,11 +43,14 @@ export class ProdukPage implements OnInit, OnDestroy {
     this.tampilkanToast('Anda sedang offline. Menampilkan data tersimpan.', 'warning');
   };
 
+  //addEventListener untuk cara nyuruh browser ngasih tahu codinganmu secara otomatis pas sinyal internet berubah
   ngOnInit() {
     window.addEventListener('online', this.onOnlineHandler);
     window.addEventListener('offline', this.onOfflineHandler);
   }
 
+  //ngOnDestroy() dipanggil otomatis oleh Angular tepat di detik keluar/pindah dari halaman itu secara permanen
+  //contoh: saat pindah halaman dengan router.navigate, menutup aplikasi/browser
   ngOnDestroy() {
     window.removeEventListener('online', this.onOnlineHandler);
     window.removeEventListener('offline', this.onOfflineHandler);
@@ -52,15 +60,13 @@ export class ProdukPage implements OnInit, OnDestroy {
     this.loadProducts();
   }
 
-  async tampilkanToast(pesan: string, warna: string) {
-    const toast = await this.toastCtrl.create({
-      message: pesan,
-      duration: 2500,
-      position: 'bottom',
-      color: warna
-    });
-    await toast.present();
+  tampilkanToast(pesan: string, warna: string) {
+    this.toastMessage = pesan;
+    this.toastColor = warna;
+    this.isToastOpen = true;
+    this.cdr.detectChanges();
   }
+
 
   async loadProducts() {
     this.isLoading = true;
@@ -126,8 +132,9 @@ export class ProdukPage implements OnInit, OnDestroy {
     }
     else if (this.tipeFilter === 'Stok') {
       hasilSementara = hasilSementara.filter(produk => {
-        if (this.statusStok === 'tersedia') return produk.stok > 0;
-        if (this.statusStok === 'habis') return produk.stok === 0;
+        const stokAngka: number = Number(produk.stok);
+        if (this.statusStok === 'tersedia') return stokAngka > 0;
+        if (this.statusStok === 'habis') return stokAngka === 0;
         return true;
       });
     }
@@ -136,17 +143,17 @@ export class ProdukPage implements OnInit, OnDestroy {
 
     if (this.tipeFilter === 'Harga Beli') {
       if (this.urutkanHarga === 'termurah') {
-        this.filteredProduk.sort((a, b) => a.hargabeli - b.hargabeli);
+        this.filteredProduk.sort((a, b) => Number(a.hargabeli) - Number(b.hargabeli));
       }
       else if (this.urutkanHarga === 'termahal') {
-        this.filteredProduk.sort((a, b) => b.hargabeli - a.hargabeli);
+        this.filteredProduk.sort((a, b) => Number(b.hargabeli) - Number(a.hargabeli));
       }
     }
     else if (this.tipeFilter === 'Harga Jual') {
       if (this.urutkanHarga === 'termurah') {
-        this.filteredProduk.sort((a, b) => a.hargajual - b.hargajual);
+        this.filteredProduk.sort((a, b) => Number(a.hargajual) - Number(b.hargajual));
       } else if (this.urutkanHarga === 'termahal') {
-        this.filteredProduk.sort((a, b) => b.hargajual - a.hargajual);
+        this.filteredProduk.sort((a, b) => Number(b.hargajual) - Number(a.hargajual));
       }
     };
   }

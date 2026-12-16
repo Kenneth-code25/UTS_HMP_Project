@@ -93,4 +93,7 @@
       (didDismiss)="handleAlertDismiss()">
     </ion-alert>
   </ion-list>
+  <ion-toast [isOpen]="isToastOpen" [message]="toastMessage" [color]="toastColor" [duration]="3000" position="bottom"
+    (didDismiss)="isToastOpen = false">
+  </ion-toast>
 </ion-content>

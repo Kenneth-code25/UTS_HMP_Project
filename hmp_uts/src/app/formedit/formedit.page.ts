@@ -20,6 +20,11 @@ export class FormeditPage implements OnInit {
 
   tempValue: any = {};
 
+  //variable untuk toast
+  isToastOpen: boolean = false;
+  toastMessage: string = '';
+  toastColor: string = 'danger';
+
   editing: { [key: string]: boolean } = {
     name: false, kategori: false, description: false, url: false,
     hargabeli: false, hargajual: false, stok: false,
@@ -61,7 +66,19 @@ export class FormeditPage implements OnInit {
     });
   }
 
+  munculkanToast(pesan: string, warna: string) {
+    this.toastMessage = pesan;
+    this.toastColor = warna;
+    this.isToastOpen = true;
+    this.cdr.detectChanges();
+  }
+
+
   updateproduk() {
+    if (!navigator.onLine) {
+      this.munculkanToast('Tidak ada koneksi internet. Gagal mengupdate produk.', 'danger');
+      return;
+    }
     this.products.updateproduk(this.id,
       this.produks.name,
       this.produks.kategori,
@@ -71,7 +88,7 @@ export class FormeditPage implements OnInit {
       this.produks.hargajual,
       this.produks.stok).subscribe((response: any) => {
         if (response.result === 'success') {
-          alert("Produk berhasil diupdate")
+           this.munculkanToast('Produk berhasil diupdate', 'success');
           this.router.navigate(['/produk']);
         }
         else {
@@ -81,9 +98,13 @@ export class FormeditPage implements OnInit {
   }
 
   deleteproduk(id: any) {
+    if (!navigator.onLine) {
+      this.munculkanToast('Anda sedang offline. Tidak dapat menghapus produk.', 'warning');
+      return;
+    }
     this.products.deleteproduk(id).subscribe((response: any) => {
       if (response.result === 'success') {
-        alert("success")
+        this.munculkanToast('Produk berhasil dihapus', 'success');
         this.router.navigate(['/produk'])
       }
       else {
@@ -94,17 +115,76 @@ export class FormeditPage implements OnInit {
 
 
   bisaDiEdit(bagianApa: string) {
-    this.tempValue[bagianApa] = this.produks[bagianApa];
-    this.editing[bagianApa] = true;
+    if (!navigator.onLine) {
+      this.munculkanToast('Anda sedang offline. Tidak dapat mengedit produk.', 'warning');
+      return;
+    }
+
+    if (bagianApa === 'all') {
+      // Simpan salinan data awal sebelum diedit
+      this.tempValue['name'] = this.produks.name;
+      this.tempValue['kategori'] = this.produks.kategori;
+      this.tempValue['description'] = this.produks.description;
+      this.tempValue['url'] = this.produks.url;
+      this.tempValue['hargabeli'] = this.produks.hargabeli;
+      this.tempValue['hargajual'] = this.produks.hargajual;
+      this.tempValue['stok'] = this.produks.stok;
+
+      // Aktifkan semua input
+      this.editing['name'] = true;
+      this.editing['kategori'] = true;
+      this.editing['description'] = true;
+      this.editing['url'] = true;
+      this.editing['hargabeli'] = true;
+      this.editing['hargajual'] = true;
+      this.editing['stok'] = true;
+    } else {
+      this.tempValue[bagianApa] = this.produks[bagianApa];
+      this.editing[bagianApa] = true;
+    }
   }
 
   batalEdit(bagianApa: string) {
-    this.produks[bagianApa] = this.tempValue[bagianApa];
-    this.editing[bagianApa] = false;
+    if (bagianApa === 'all') {
+      // Kembalikan semua data ke nilai sebelum diedit
+      this.tempValue['name'] = this.produks.name;
+      this.tempValue['kategori'] = this.produks.kategori;
+      this.tempValue['description'] = this.produks.description;
+      this.tempValue['url'] = this.produks.url;
+      this.tempValue['hargabeli'] = this.produks.hargabeli;
+      this.tempValue['hargajual'] = this.produks.hargajual;
+      this.tempValue['stok'] = this.produks.stok;
+
+      // Matikan semua input
+      this.editing['name'] = false;
+      this.editing['kategori'] = false;
+      this.editing['description'] = false;
+      this.editing['url'] = false;
+      this.editing['hargabeli'] = false;
+      this.editing['hargajual'] = false;
+      this.editing['stok'] = false;
+    } else {
+      this.produks[bagianApa] = this.tempValue[bagianApa];
+      this.editing[bagianApa] = false;
+    }
   }
 
   simpanEdit(bagianApa: string) {
-    this.editing[bagianApa] = false;
+    if (!navigator.onLine) {
+      this.munculkanToast('Anda sedang offline. Gagal menyimpan perubahan produk.', 'danger');
+      return;
+    }
+    if (bagianApa === 'all') {
+      this.editing['name'] = false;
+      this.editing['kategori'] = false;
+      this.editing['description'] = false;
+      this.editing['url'] = false;
+      this.editing['hargabeli'] = false;
+      this.editing['hargajual'] = false;
+      this.editing['stok'] = false;
+    } else {
+      this.editing[bagianApa] = false;
+    }
     this.updateproduk();
   }
 
