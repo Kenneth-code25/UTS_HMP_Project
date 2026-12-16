@@ -40,7 +40,6 @@ export class AppComponent {
   ngOnInit() {
     const savedDark = localStorage.getItem('darkMode') === 'true';
     document.body.classList.toggle('dark', savedDark);
-<<<<<<< HEAD
 
     this.isOnline = navigator.onLine;
     window.addEventListener('online', this.onOnlineHandler);
@@ -50,11 +49,6 @@ export class AppComponent {
    ngOnDestroy() {
     window.removeEventListener('online', this.onOnlineHandler);
     window.removeEventListener('offline', this.onOfflineHandler);
-=======
-      if (!navigator.onLine) {
-    this.router.navigateByUrl('/offline', { replaceUrl: true });
-      }
->>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
   }
 
   login() {

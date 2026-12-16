@@ -6,81 +6,49 @@
   "start_url": "./",
   "icons": [
     {
-<<<<<<< HEAD
       "src": "assets/icons/icon-72x72.png",
-=======
-      "src": "icons/icon-72x72.png",
->>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
       "sizes": "72x72",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-<<<<<<< HEAD
       "src": "assets/icons/icon-96x96.png",
-=======
-      "src": "icons/icon-96x96.png",
->>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
       "sizes": "96x96",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-<<<<<<< HEAD
       "src": "assets/icons/icon-128x128.png",
-=======
-      "src": "icons/icon-128x128.png",
->>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
       "sizes": "128x128",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-<<<<<<< HEAD
       "src": "assets/icons/icon-144x144.png",
-=======
-      "src": "icons/icon-144x144.png",
->>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
       "sizes": "144x144",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-<<<<<<< HEAD
       "src": "assets/icons/icon-152x152.png",
-=======
-      "src": "icons/icon-152x152.png",
->>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
       "sizes": "152x152",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-<<<<<<< HEAD
       "src": "assets/icons/icon-192x192.png",
-=======
-      "src": "icons/icon-192x192.png",
->>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-<<<<<<< HEAD
       "src": "assets/icons/icon-384x384.png",
-=======
-      "src": "icons/icon-384x384.png",
->>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
       "sizes": "384x384",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-<<<<<<< HEAD
       "src": "assets/icons/icon-512x512.png",
-=======
-      "src": "icons/icon-512x512.png",
->>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable any"

@@ -230,20 +230,21 @@ export class TambahprodukPage implements OnInit {
 
     const adaError = this.err_name || this.err_kategori || this.err_desc || this.err_url || this.err_hargabeli || this.err_hargajual;
 
-    if (adaError) {
-      this.alertHeader = "Ada ERROR";
-      this.alertMessage = "Semua bagian form WAJIB DIISI !";
-      this.isSuccessAlert = false;
-    }
-    else if (navigator.onLine) {
-      this.alertHeader = "Menambahkan Produk";
-      this.alertMessage = "Berhasil menambahkan produk baru";
-      this.isSuccessAlert = true;
-      this.isAlertOpen = true;
-    }
-    else {
+   if (!navigator.onLine) {
       this.isAlertOpen = false;
       this.munculkanToast('Tidak ada koneksi internet. Gagal menambah produk.', 'danger');
+    } else if (adaError) {
+      this.alertHeader = 'Ada ERROR';
+      this.alertMessage = 'Semua bagian form WAJIB DIISI !';
+      this.isSuccessAlert = false;
+      this.isAlertOpen = true;
+      this.cdr.detectChanges();
+    } else {
+      this.alertHeader = 'Menambahkan Produk';
+      this.alertMessage = 'Berhasil menambahkan produk baru';
+      this.isSuccessAlert = true;
+      this.isAlertOpen = true;
+      this.cdr.detectChanges();
     }
   }
 
