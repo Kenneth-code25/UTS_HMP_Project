@@ -2,7 +2,7 @@
 
 SIMOBILE adalah prototipe aplikasi kasir mobile berbasis **Ionic Angular** yang dibangun khusus untuk memudahkan pencatatan transaksi harian di "Toko Makmur Jaya" milik Bu Marni. Aplikasi ini dirancang agar dapat digunakan secara *offline* (data disimpan di dalam aplikasi/lokal) dengan antarmuka yang sederhana, efisien, dan responsif. 
 
-Proyek ini dibuat untuk memenuhi tugas Ujian Tengah Semester (UTS) Gasal 2026/27.
+Proyek ini dibuat untuk memenuhi tugas Ujian Tengah Semester (UTS) Gasal 2026/27. Sekarang, projek ini telah diperbarui untuk memenuhi tugas Ujian Tengah Semester (UAS) Gasal 26/27.
 
 ---
 
