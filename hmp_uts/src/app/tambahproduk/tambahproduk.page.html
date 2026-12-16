@@ -85,12 +85,17 @@
       </ion-button>
     </ion-item>
 
-    <ion-button id="btnSubmit" type="submit" expand="block" (click)="cekSubmit()">
+    <ion-button id="btnSubmit" type="button" expand="block" (click)="cekSubmit()">
       <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
       Submit
     </ion-button>
-    <ion-alert [isOpen]="isAlertOpen" [header]="alertHeader" [message]="alertMessage" [buttons]="alertButtons"
-      (didDismiss)="handleAlertDismiss()">
+
+    <ion-alert
+      [isOpen]="isAlertOpen"
+      [header]="alertHeader"
+      [message]="alertMessage"
+      [buttons]="alertButtons"
+      (didDismiss)="isAlertOpen = false; handleAlertDismiss()">
     </ion-alert>
   </ion-list>
   <ion-toast [isOpen]="isToastOpen" [message]="toastMessage" [color]="toastColor" [duration]="3000" position="bottom"

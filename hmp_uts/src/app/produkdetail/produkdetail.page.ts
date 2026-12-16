@@ -19,6 +19,7 @@ export class ProdukdetailPage implements OnInit {
   isDisabledPlus = false;
   isDisabledAddToCart = false;
   defaultImageUrl = '';
+  isAlertOpen: boolean = false;
 
   alertButtons = [
     {
@@ -78,6 +79,10 @@ export class ProdukdetailPage implements OnInit {
     });
   }
 
+  ionViewWillEnter() {
+    this.isAlertOpen = false;
+  }
+
   minus() {
     this.buyAmount--;
     if (this.buyAmount <= 0) this.isDisabledMinus = true;
@@ -97,6 +102,12 @@ export class ProdukdetailPage implements OnInit {
       this.buyAmount,
     );
     if (this.produks.stok == 0) this.isDisabledAddToCart = true;
+    this.isAlertOpen = true;
+    this.cdr.detectChanges();
+  }
+
+  ionViewWillLeave() {
+    this.isAlertOpen = false;
   }
 
 

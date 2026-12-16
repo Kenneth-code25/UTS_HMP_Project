@@ -25,32 +25,33 @@
             </ion-item>
 
             <div slot="content">
-               <ion-menu-toggle auto-hide="false">
+              <ion-menu-toggle auto-hide="false">
                 <ion-item routerLink="/produk" routerLinkActive="menu-aktif">
-                   <ion-icon name="bag" slot="start"></ion-icon>
+                  <ion-icon name="bag" slot="start"></ion-icon>
                   <ion-label>Daftar Produk</ion-label>
                 </ion-item>
-            </ion-menu-toggle>
+              </ion-menu-toggle>
 
-            <ion-menu-toggle auto-hide="false">
+              <ion-menu-toggle auto-hide="false">
                 <ion-item routerLink="/tambahproduk" routerLinkActive="menu-aktif">
-                   <ion-icon name="add-circle" slot="start"></ion-icon>
+                  <ion-icon name="add-circle" slot="start"></ion-icon>
                   <ion-label>Tambah Produk</ion-label>
                 </ion-item>
-            </ion-menu-toggle>
+              </ion-menu-toggle>
 
-            <ion-menu-toggle auto-hide="false">
+              <ion-menu-toggle auto-hide="false">
                 <ion-item routerLink="/editproduk" routerLinkActive="menu-aktif">
-                   <ion-icon name="create" slot="start"></ion-icon>
+                  <ion-icon name="create" slot="start"></ion-icon>
                   <ion-label>Edit Produk</ion-label>
                 </ion-item>
-            </ion-menu-toggle>
+              </ion-menu-toggle>
             </div>
           </ion-accordion>
         </ion-accordion-group>
 
         <ion-menu-toggle>
-          <ion-item routerLink="/keranjang" routerDirection="forward" (click)="menuAccordion.value = undefined" routerLinkActive="menu-aktif">
+          <ion-item routerLink="/keranjang" routerDirection="forward" (click)="menuAccordion.value = undefined"
+            routerLinkActive="menu-aktif">
             <ion-icon name="cart-outline" slot="start"></ion-icon>
             <ion-label>Keranjang</ion-label>
           </ion-item>
@@ -62,7 +63,8 @@
           </ion-item>
         </ion-menu-toggle>
         <ion-menu-toggle auto-hide="false">
-          <ion-item routerLink="/riwayattransaksi" (click)="menuAccordion.value = undefined" routerLinkActive="menu-aktif">
+          <ion-item routerLink="/riwayattransaksi" (click)="menuAccordion.value = undefined"
+            routerLinkActive="menu-aktif">
             <ion-icon name="receipt-outline" slot="start"></ion-icon>
             <ion-label>Riwayat Transaksi</ion-label>
           </ion-item>
@@ -82,7 +84,7 @@
           </ion-item>
         </ion-menu-toggle>
 
-         <ion-menu-toggle>
+        <ion-menu-toggle>
           <ion-item>
             <ion-button (click)="logout()">Logout</ion-button>
           </ion-item>
@@ -116,20 +118,30 @@
   </ion-tabs>
 
   <ion-content *ngIf="!fullname" class="ion-padding">
-    <img src="https://ubaya.fun/hybrid/miftah/pasta.jpg" />
-    <ion-card>
-      <ion-item>
-        <ion-input [(ngModel)]="username" label="Username" labelPlacement="floating" />
-      </ion-item>
-      <ion-item>
-        <ion-input [(ngModel)]="password" type="password" label="Password" labelPlacement="floating" />
-      </ion-item>
-      <ion-button expand="block" (click)="login()">Login</ion-button>
-    </ion-card>
+    <img src="assets/icon/gambar_offline.jpg" alt="" style="display: none;" />
+    <div *ngIf="!isOnline" class="ion-text-center ion-padding">
+      <h3>Anda Sedang Offline</h3>
+      <p>Gambar hanya ilustrasi yang nyata</p>
+      <img src="assets/icon/gambar_offline.jpg" alt="Offline" />
+    </div>
 
-     <ion-toast [isOpen]="isToastOpen" [message]="toastMessage" [color]="toastColor" [duration]="3000" position="bottom"
-    (didDismiss)="isToastOpen = false">
-  </ion-toast>
+    <div *ngIf="isOnline">
+      <img src="assets/icons/icon-512x512.png" alt="Logo Aplikasi"
+        style="width:100%; height: 100%;" />
+      <ion-card>
+        <ion-item>
+          <ion-input [(ngModel)]="username" label="Username" labelPlacement="floating" />
+        </ion-item>
+        <ion-item>
+          <ion-input [(ngModel)]="password" type="password" label="Password" labelPlacement="floating" />
+        </ion-item>
+        <ion-button expand="block" (click)="login()">Login</ion-button>
+      </ion-card>
+    </div>
+
+    <ion-toast [isOpen]="isToastOpen" [message]="toastMessage" [color]="toastColor" [duration]="3000" position="bottom"
+      (didDismiss)="isToastOpen = false">
+    </ion-toast>
   </ion-content>
 
 </ion-app>

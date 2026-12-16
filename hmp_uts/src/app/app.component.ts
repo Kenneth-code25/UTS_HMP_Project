@@ -18,15 +18,37 @@ export class AppComponent {
   username: string = "";
   password: string = "";
   fullname: string = "";
+  isOnline: boolean = navigator.onLine;
 
   // Deklarasi variabel toast
   isToastOpen: boolean = false;
   toastMessage: string = '';
   toastColor: string = 'danger';
 
+   private onOnlineHandler = async () => {
+    this.isOnline = true;
+    this.cdr.detectChanges();
+    this.tampilkanToast('Koneksi kembali online', 'success');
+  };
+
+  private onOfflineHandler = () => {
+    this.isOnline = false;
+    this.tampilkanToast('Anda sedang offline', 'warning');
+    this.cdr.detectChanges();
+  };
+
   ngOnInit() {
     const savedDark = localStorage.getItem('darkMode') === 'true';
     document.body.classList.toggle('dark', savedDark);
+
+    this.isOnline = navigator.onLine;
+    window.addEventListener('online', this.onOnlineHandler);
+    window.addEventListener('offline', this.onOfflineHandler);
+  }
+
+   ngOnDestroy() {
+    window.removeEventListener('online', this.onOnlineHandler);
+    window.removeEventListener('offline', this.onOfflineHandler);
   }
 
   login() {
