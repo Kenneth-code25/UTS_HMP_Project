@@ -18,6 +18,11 @@ export class TransaksiPage implements OnInit {
   isAlertBayarOpen = false;
   username: string = "";
 
+  // Deklarasi variabel toast
+  isToastOpen: boolean = false;
+  toastMessage: string = '';
+  toastColor: string = 'danger';
+
   constructor(private router: Router, private transaksiService: Transaksi, private keranjangService: Keranjang,
     private products: Products, private cdr: ChangeDetectorRef) { }
 
@@ -41,16 +46,27 @@ export class TransaksiPage implements OnInit {
     this.cdr.detectChanges();
   }
 
+
+  tampilkanToast(pesan: string, warna: string) {
+    this.toastMessage = pesan;
+    this.toastColor = warna;
+    this.isToastOpen = true;
+    this.cdr.detectChanges();
+  }
+
   get biayaAplikasi() { return this.transaksiService.biayaAplikasi; }
   get totalBarang() { return this.transaksiService.getTotalBarang(this.items); }
   get totalHarga() { return this.transaksiService.getTotalHarga(this.items); }
   get totalBayar() { return this.transaksiService.getTotalBayar(this.items); }
 
   bayar() {
+    if (!navigator.onLine) {
+      this.tampilkanToast('Anda sedang offline. Hubungkan ke internet untuk membayar transaksi.', 'warning');
+      return;
+    }
     this.transaksiService.tambahTransaksi(this.items, this.totalBayar)
       .subscribe((res: any) => {
         if (res.result === 'success') {
-          // 1. Susun data nota sesuai properti yang dipakai di transaksi.page.html
           this.nota = {
             id: res.id,
             tanggal: new Date(),
@@ -64,11 +80,9 @@ export class TransaksiPage implements OnInit {
             }))
           };
 
-          // 2. Bersihkan keranjang & checkout sementara
           this.keranjangService.hapusItemDibayar(this.items);
           this.keranjangService.hapusCheckout();
 
-          // 3. Update tampilan stok lokal di memori Angular
           this.items.forEach(i => {
             const produk = this.products.produk.find((p: any) => p.name === i.nama);
             if (produk) {
@@ -76,7 +90,6 @@ export class TransaksiPage implements OnInit {
             }
           });
 
-          // 4. Ubah tampilan halaman menjadi mode nota sudah dibayar
           this.sudahBayar = true;
           this.cdr.detectChanges();
         } else {

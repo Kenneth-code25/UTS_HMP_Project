@@ -19,12 +19,21 @@ export class AppComponent {
   password: string = "";
   fullname: string = "";
 
+  // Deklarasi variabel toast
+  isToastOpen: boolean = false;
+  toastMessage: string = '';
+  toastColor: string = 'danger';
+
   ngOnInit() {
     const savedDark = localStorage.getItem('darkMode') === 'true';
     document.body.classList.toggle('dark', savedDark);
   }
 
   login() {
+    if (!navigator.onLine) {
+      this.tampilkanToast('Anda sedang offline. Gagal untuk login ke aplikasi', 'warning');
+      return;
+    }
     this.products.login(this.username, this.password).subscribe(
       (response: any) => {
         if (response.result === 'success') {
@@ -48,5 +57,12 @@ export class AppComponent {
     localStorage.removeItem("app_username")
     localStorage.removeItem("app_fullname")
     this.router.navigate(['/'], { replaceUrl: true }); //dikasi replace url agar parameter dashboard nya ttp hilang saat di back
+  }
+
+   tampilkanToast(pesan: string, warna: string) {
+    this.toastMessage = pesan;
+    this.toastColor = warna;
+    this.isToastOpen = true;
+    this.cdr.detectChanges();
   }
 }

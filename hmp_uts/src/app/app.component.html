@@ -126,6 +126,10 @@
       </ion-item>
       <ion-button expand="block" (click)="login()">Login</ion-button>
     </ion-card>
+
+     <ion-toast [isOpen]="isToastOpen" [message]="toastMessage" [color]="toastColor" [duration]="3000" position="bottom"
+    (didDismiss)="isToastOpen = false">
+  </ion-toast>
   </ion-content>
 
 </ion-app>

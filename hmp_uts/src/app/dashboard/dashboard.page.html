@@ -32,167 +32,173 @@
     </ion-card-content>
   </ion-card>
 
-  <div class="section-title">
-    <ion-icon name="stats-chart-outline"></ion-icon>
-    <span>Ringkasan Utama</span>
+  <div *ngIf="isLoading" class="ion-text-center ion-padding" style="margin-top: 24px;">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Memuat data dashboard...</p>
   </div>
 
-  <ion-grid>
-    <ion-row>
-      <ion-col size="6">
-        <ion-card class="stat-card" routerLink="/produk">
-          <ion-card-content>
-            <div class="stat-icon-wrapper icon-primary">
-              <ion-icon name="cube-outline"></ion-icon>
-            </div>
-            <p class="stat-label">Jumlah Produk</p>
-            <h3 class="stat-value">{{ jumlahProduk }} Produk</h3>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
+  <ng-container *ngIf="!isLoading">
+    <div class="section-title">
+      <ion-icon name="stats-chart-outline"></ion-icon>
+      <span>Ringkasan Utama</span>
+    </div>
 
-      <ion-col size="6">
-        <ion-card class="stat-card" routerLink="/transaksi">
-          <ion-card-content>
-            <div class="stat-icon-wrapper icon-success">
-              <ion-icon name="receipt-outline"></ion-icon>
-            </div>
-            <p class="stat-label">Transaksi Hari Ini</p>
-            <h3 class="stat-value">{{ formatRupiah(totalTransaksiHariIni) }}</h3>
-            <span class="stat-sub-text">{{ jumlahTransaksiHariIni }} Transaksi</span>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-card class="stat-card" routerLink="/produk">
+            <ion-card-content>
+              <div class="stat-icon-wrapper icon-primary">
+                <ion-icon name="cube-outline"></ion-icon>
+              </div>
+              <p class="stat-label">Jumlah Produk</p>
+              <h3 class="stat-value">{{ jumlahProduk }} Produk</h3>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
 
-      <ion-col size="6">
-        <ion-card class="stat-card">
-          <ion-card-content>
-            <div class="stat-icon-wrapper icon-warning">
-              <ion-icon name="layers-outline"></ion-icon>
-            </div>
-            <p class="stat-label">Total Stok Unit</p>
-            <h3 class="stat-value">{{ totalStok }} Unit</h3>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
+        <ion-col size="6">
+          <ion-card class="stat-card" routerLink="/riwayattransaksi">
+            <ion-card-content>
+              <div class="stat-icon-wrapper icon-success">
+                <ion-icon name="receipt-outline"></ion-icon>
+              </div>
+              <p class="stat-label">Transaksi Hari Ini</p>
+              <h3 class="stat-value">{{ formatRupiah(totalTransaksiHariIni) }}</h3>
+              <span class="stat-sub-text">{{ jumlahTransaksiHariIni }} Transaksi</span>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
 
-      <ion-col size="6">
-        <ion-card class="stat-card">
-          <ion-card-content>
-            <div class="stat-icon-wrapper icon-tertiary">
-              <ion-icon name="wallet-outline"></ion-icon>
-            </div>
-            <p class="stat-label">Total Modal Aset</p>
-            <h3 class="stat-value">{{ formatRupiah(totalNilaiAset) }}</h3>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+        <ion-col size="6">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <div class="stat-icon-wrapper icon-warning">
+                <ion-icon name="layers-outline"></ion-icon>
+              </div>
+              <p class="stat-label">Total Stok Unit</p>
+              <h3 class="stat-value">{{ totalStok }} Unit</h3>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
 
-  <div class="section-title">
-    <ion-icon name="trophy-outline" color="warning"></ion-icon>
-    <span>Produk Terlaris</span>
-  </div>
+        <ion-col size="6">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <div class="stat-icon-wrapper icon-tertiary">
+                <ion-icon name="wallet-outline"></ion-icon>
+              </div>
+              <p class="stat-label">Total Modal Aset</p>
+              <h3 class="stat-value">{{ formatRupiah(totalNilaiAset) }}</h3>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
 
-  <ion-card class="bestseller-card">
-    <ion-card-content>
-      <div class="bestseller-content">
-        <div class="bestseller-badge">
-          <ion-icon name="flame"></ion-icon>
-          <span>Best Seller</span>
-        </div>
-        <div class="bestseller-body">
-          <div class="bestseller-info">
-            <h3 class="bestseller-name">{{ produkTerlaris.nama }}</h3>
-            <p class="bestseller-category" *ngIf="produkTerlaris.kategori">Kategori: {{ produkTerlaris.kategori }}</p>
-            <p class="bestseller-price" *ngIf="produkTerlaris.harga">{{ formatRupiah(produkTerlaris.harga) }}</p>
+    <div class="section-title">
+      <ion-icon name="trophy-outline" color="warning"></ion-icon>
+      <span>Produk Terlaris</span>
+    </div>
+
+    <ion-card class="bestseller-card">
+      <ion-card-content>
+        <div class="bestseller-content">
+          <div class="bestseller-badge">
+            <ion-icon name="flame"></ion-icon>
+            <span>Best Seller</span>
           </div>
-          <div class="bestseller-sold">
-            <span class="sold-number">{{ produkTerlaris.totalTerjual }}</span>
-            <span class="sold-label">Terjual</span>
-          </div>
-        </div>
-      </div>
-    </ion-card-content>
-  </ion-card>
-
-  <ion-card class="cart-summary-card" *ngIf="totalItemKeranjang > 0" routerLink="/keranjang">
-    <ion-card-content>
-      <div class="cart-summary-content">
-        <div class="cart-info">
-          <ion-icon name="cart-outline" color="primary"></ion-icon>
-          <div>
-            <strong>Keranjang Belanja Aktif</strong>
-            <p>{{ totalItemKeranjang }} barang terpilih &bull; {{ formatRupiah(totalNominalKeranjang) }}</p>
+          <div class="bestseller-body">
+            <div class="bestseller-info">
+              <h3 class="bestseller-name">{{ produkTerlaris.nama }}</h3>
+              <p class="bestseller-category" *ngIf="produkTerlaris.kategori">Kategori: {{ produkTerlaris.kategori }}</p>
+              <p class="bestseller-price" *ngIf="produkTerlaris.harga">{{ formatRupiah(produkTerlaris.harga) }}</p>
+            </div>
+            <div class="bestseller-sold">
+              <span class="sold-number">{{ produkTerlaris.totalTerjual }}</span>
+              <span class="sold-label">Terjual</span>
+            </div>
           </div>
         </div>
-        <ion-button fill="outline" size="small" shape="round">
-          Lihat
-          <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
-        </ion-button>
-      </div>
-    </ion-card-content>
-  </ion-card>
+      </ion-card-content>
+    </ion-card>
 
+    <ion-card class="cart-summary-card" *ngIf="totalItemKeranjang > 0" routerLink="/keranjang">
+      <ion-card-content>
+        <div class="cart-summary-content">
+          <div class="cart-info">
+            <ion-icon name="cart-outline" color="primary"></ion-icon>
+            <div>
+              <strong>Keranjang Belanja Aktif</strong>
+              <p>{{ totalItemKeranjang }} barang terpilih &bull; {{ formatRupiah(totalNominalKeranjang) }}</p>
+            </div>
+          </div>
+          <ion-button fill="outline" size="small" shape="round">
+            Lihat
+            <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
 
-  <div class="section-title">
-    <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
-    <span>Peringatan Stok Barang</span>
-  </div>
+    <div class="section-title">
+      <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+      <span>Peringatan Stok Barang</span>
+    </div>
 
-  <ion-card class="content-card">
-    <ion-list lines="inset">
-      <ion-item *ngFor="let item of produkStokHabis" class="stock-item-empty">
-        <ion-icon name="close-circle-outline" color="danger" slot="start"></ion-icon>
-        <ion-label>
-          <h3>{{ item.name }}</h3>
-          <p>Kategori: {{ item.kategori }} &bull; Harga: {{ formatRupiah(item.hargajual) }}</p>
-        </ion-label>
-        <ion-badge color="danger" slot="end">Habis</ion-badge>
-        <ion-button fill="clear" size="small" slot="end" [routerLink]="['/formedit', arrProduk.indexOf(item)]">
-          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
-        </ion-button>
-      </ion-item>
+    <ion-card class="content-card">
+      <ion-list lines="inset">
+        <ion-item *ngFor="let item of produkStokHabis" class="stock-item-empty">
+          <ion-icon name="close-circle-outline" color="danger" slot="start"></ion-icon>
+          <ion-label>
+            <h3>{{ item.name }}</h3>
+            <p>Kategori: {{ item.kategori }} &bull; Harga: {{ formatRupiah(item.hargajual) }}</p>
+          </ion-label>
+          <ion-badge color="danger" slot="end">Habis</ion-badge>
+          <ion-button fill="clear" size="small" slot="end" [routerLink]="['/formedit', item.id]">
+            <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-item>
 
-      <ion-item *ngFor="let item of produkStokMenipis" class="stock-item-warning">
-        <ion-icon name="warning-outline" color="warning" slot="start"></ion-icon>
-        <ion-label>
-          <h3>{{ item.name }}</h3>
-          <p>Kategori: {{ item.kategori }} &bull; Harga: {{ formatRupiah(item.hargajual) }}</p>
-        </ion-label>
-        <ion-badge color="warning" slot="end">Sisa {{ item.stok }}</ion-badge>
-        <ion-button fill="clear" size="small" slot="end" [routerLink]="['/formedit', arrProduk.indexOf(item)]">
-          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
-        </ion-button>
-      </ion-item>
+        <ion-item *ngFor="let item of produkStokMenipis" class="stock-item-warning">
+          <ion-icon name="warning-outline" color="warning" slot="start"></ion-icon>
+          <ion-label>
+            <h3>{{ item.name }}</h3>
+            <p>Kategori: {{ item.kategori }} &bull; Harga: {{ formatRupiah(item.hargajual) }}</p>
+          </ion-label>
+          <ion-badge color="warning" slot="end">Sisa {{ item.stok }}</ion-badge>
+          <ion-button fill="clear" size="small" slot="end" [routerLink]="['/formedit', item.id]">
+            <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-item>
 
-      <ion-item *ngIf="produkStokHabis.length === 0 && produkStokMenipis.length === 0">
-        <ion-icon name="checkmark-circle-outline" color="success" slot="start"></ion-icon>
-        <ion-label>
-          <h3>Semua Stok Aman</h3>
-          <p>Tidak ada produk yang habis atau menipis saat ini.</p>
-        </ion-label>
-      </ion-item>
-    </ion-list>
-  </ion-card>
+        <ion-item *ngIf="produkStokHabis.length === 0 && produkStokMenipis.length === 0">
+          <ion-icon name="checkmark-circle-outline" color="success" slot="start"></ion-icon>
+          <ion-label>
+            <h3>Semua Stok Aman</h3>
+            <p>Tidak ada produk yang habis atau menipis saat ini.</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card>
 
-  <div class="section-title">
-    <ion-icon name="grid-outline"></ion-icon>
-    <span>Statistik per Kategori</span>
-  </div>
+    <div class="section-title">
+      <ion-icon name="grid-outline"></ion-icon>
+      <span>Statistik per Kategori</span>
+    </div>
 
-  <ion-card class="content-card">
-    <ion-list lines="inset">
-      <ion-item *ngFor="let kat of summaryKategori">
-        <ion-icon [name]="getKategoriIcon(kat.nama)" color="primary" slot="start"></ion-icon>
-        <ion-label>
-          <h3>{{ kat.nama }}</h3>
-          <p>{{ kat.totalItem }} Jenis Produk</p>
-        </ion-label>
-        <ion-badge color="medium" slot="end">{{ kat.totalStok }} Unit</ion-badge>
-      </ion-item>
-    </ion-list>
-  </ion-card>
+    <ion-card class="content-card">
+      <ion-list lines="inset">
+        <ion-item *ngFor="let kat of summaryKategori">
+          <ion-icon [name]="getKategoriIcon(kat.nama)" color="primary" slot="start"></ion-icon>
+          <ion-label>
+            <h3>{{ kat.nama }}</h3>
+            <p>{{ kat.totalItem }} Jenis Produk</p>
+          </ion-label>
+          <ion-badge color="medium" slot="end">{{ kat.totalStok }} Unit</ion-badge>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+  </ng-container>
 
 </ion-content>

@@ -8,7 +8,7 @@ export interface MyProduct {
     url: string;
     description: string;
     hargabeli: number;
-    hargajual: number; 
+    hargajual: number;
     kategori: string;
     stok: number;
 }
@@ -19,24 +19,25 @@ export class Dexieservice extends Dexie {
 
     constructor() {
         super('DatabaseProduct');
-        this.version(1).stores({
+        this.version(2).stores({
             dexieProduct: 'id, name', //id itu dibuat primary key, name itu secondary index untuk filter pake .where() atau .orderBy()
+            dexieTransaction: 'id, tanggal',
         });
         this.dexieProduct = this.table('dexieProduct');
     }
-
+    //METHOD PRODUK
     async addItem(id: number,
-    name: string,
-    url: string,
-    description: string,
-    hargabeli: number,
-    hargajual: number, 
-    kategori: string,
-    stok: number): Promise<void>{
-        await this.dexieProduct.put({ id,name,url,description,hargabeli,hargajual,kategori,stok })
+        name: string,
+        url: string,
+        description: string,
+        hargabeli: number,
+        hargajual: number,
+        kategori: string,
+        stok: number): Promise<void> {
+        await this.dexieProduct.put({ id, name, url, description, hargabeli, hargajual, kategori, stok })
     }
 
-    async removeItem(itemId:number): Promise<void> {
+    async removeItem(itemId: number): Promise<void> {
         await this.dexieProduct.delete(itemId);
     }
 
@@ -44,7 +45,7 @@ export class Dexieservice extends Dexie {
         return this.dexieProduct.toArray();
     }
 
-    async getItemById(itemId:number): Promise<any>{
+    async getItemById(itemId: number): Promise<any> {
         return await this.dexieProduct.get(itemId)
     }
 }

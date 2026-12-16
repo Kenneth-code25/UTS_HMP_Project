@@ -9,7 +9,7 @@ import Dexie from 'dexie';
   styleUrls: ['./produk.page.scss'],
   standalone: false,
 })
-export class ProdukPage implements OnInit, OnDestroy {
+export class ProdukPage implements OnInit {
 
   arrProduk: MyProduct[] = [];
   filteredProduk: any[] = [];
@@ -45,15 +45,18 @@ export class ProdukPage implements OnInit, OnDestroy {
 
   //addEventListener untuk cara nyuruh browser ngasih tahu codinganmu secara otomatis pas sinyal internet berubah
   ngOnInit() {
+  }
+
+  ionViewDidEnter() {
     window.addEventListener('online', this.onOnlineHandler);
     window.addEventListener('offline', this.onOfflineHandler);
   }
 
-  //ngOnDestroy() dipanggil otomatis oleh Angular tepat di detik keluar/pindah dari halaman itu secara permanen
-  //contoh: saat pindah halaman dengan router.navigate, menutup aplikasi/browser
-  ngOnDestroy() {
+  ionViewWillLeave() {
     window.removeEventListener('online', this.onOnlineHandler);
     window.removeEventListener('offline', this.onOfflineHandler);
+    this.isToastOpen = false;
+    this.cdr.detectChanges();
   }
 
   ionViewWillEnter() {
@@ -61,6 +64,7 @@ export class ProdukPage implements OnInit, OnDestroy {
   }
 
   tampilkanToast(pesan: string, warna: string) {
+    this.isToastOpen = false;
     this.toastMessage = pesan;
     this.toastColor = warna;
     this.isToastOpen = true;
@@ -79,7 +83,7 @@ export class ProdukPage implements OnInit, OnDestroy {
         this.arrProduk.sort((a, b) => Number(a.id) - Number(b.id)); //dikasi sort supaya tampilan produk pas offline sama dengan pas online
         this.filterProduk();
         this.isLoading = false;
-        this.cdr.detectChanges();
+        this.cdr.markForCheck();
       }
     } catch (error) {
       console.error('Error fetching items:', error);
@@ -87,11 +91,11 @@ export class ProdukPage implements OnInit, OnDestroy {
 
     this.products.productList().subscribe(
       async (data) => {
-        this.isLoading = false;
         this.errorMessage = '';
         this.arrProduk = data;
         this.arrProduk.sort((a, b) => Number(a.id) - Number(b.id)); //dikasi sort supaya tampilan produk pas online sama dengan pas offline
         this.filterProduk();
+        this.isLoading = false;
         this.cdr.detectChanges();
 
         await this.dex.dexieProduct.clear();
