@@ -27,6 +27,9 @@ export class AppComponent {
   ngOnInit() {
     const savedDark = localStorage.getItem('darkMode') === 'true';
     document.body.classList.toggle('dark', savedDark);
+      if (!navigator.onLine) {
+    this.router.navigateByUrl('/offline', { replaceUrl: true });
+      }
   }
 
   login() {

@@ -1,0 +1,28 @@
+
+<ion-content [fullscreen]="true">
+  <div class="ion-padding ion-text-center">
+
+    <ion-icon
+      name="cloud-offline-outline"
+      size="large"
+      color="primary">
+    </ion-icon>
+
+    <h2>Tidak Ada Koneksi Internet</h2>
+
+    <p>
+      SIMOBILE sedang tidak dapat terhubung ke internet.
+      Periksa koneksi internet kamu, lalu coba kembali.
+    </p>
+
+    <ion-button expand="block" (click)="cobaLagi()">
+      <ion-icon name="refresh-outline" slot="start"></ion-icon>
+      Coba Lagi
+    </ion-button>
+
+    <p>
+      <small>SIMOBILE - Toko</small>
+    </p>
+
+  </div>
+</ion-content>
