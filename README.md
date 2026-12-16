@@ -2,7 +2,7 @@
 
 SIMOBILE adalah prototipe aplikasi kasir mobile berbasis **Ionic Angular** yang dibangun khusus untuk memudahkan pencatatan transaksi harian di "Toko Makmur Jaya" milik Bu Marni. Aplikasi ini dirancang agar dapat digunakan secara *offline* (data disimpan di dalam aplikasi/lokal) dengan antarmuka yang sederhana, efisien, dan responsif. 
 
-Proyek ini dibuat untuk memenuhi tugas Ujian Tengah Semester (UTS) Gasal 2026/27.
+Proyek ini dibuat untuk memenuhi tugas Ujian Tengah Semester (UTS) Gasal 2026/27. Sekarang, projek ini telah diperbarui untuk memenuhi tugas Ujian Tengah Semester (UAS) Gasal 26/27.
 
 ---
 
@@ -28,6 +28,8 @@ Sesuai dengan ketentuan *project*, berikut adalah daftar fitur yang telah berhas
    - Dilengkapi pesan *error* spesifik dan informatif pada setiap *field* yang tidak valid tanpa merusak UX.
 7. **Angular Services Terstruktur**
    - Logika bisnis dan manajemen data dipisah ke dalam 3 *Service* berbeda (misal: `ProductService`, `CartService`, `TransactionService`) untuk menjaga kebersihan komponen.
+   - Data produk dan transaksi diakses melalui Web Service/REST API pada server, bukan melalui `localhost`.
+   - Operasi *insert*, *update*, dan *delete* produk dikirim ke API dan disimpan pada database server, sehingga perubahan tetap tersedia setelah aplikasi dimuat ulang.
 8. **Custom Theme & Dark Mode**
    - Palet warna bawaan Ionic telah di-*custom* agar sesuai dengan identitas bisnis (menggunakan aksen hijau-kuning).
    - Tersedia fitur *toggle* untuk berpindah antara mode Terang (*Light Mode*) dan Gelap (*Dark Mode*).
@@ -39,11 +41,22 @@ Sesuai dengan ketentuan *project*, berikut adalah daftar fitur yang telah berhas
 11. **Riwayat Transaksi**
     - Menampilkan daftar semua transaksi yang pernah diselesaikan.
     - Setiap transaksi dapat diklik untuk melihat detail struk belanja.
+    - Detail transaksi menggunakan struktur *nested JSON*: transaksi memiliki array `items`, dan setiap item memuat objek `product` yang ditampilkan pada detail struk.
+    - Struktur data transaksi, item, dan produk didefinisikan menggunakan interface TypeScript.
 12. **Data Dummy (Mock Data)**
     - Aplikasi sudah dilengkapi dengan minimal 10 data *dummy* produk (dengan variasi harga, stok, dan kategori) untuk keperluan pengujian pencarian dan filter.
 13. **Peta Cabang (Leaflet)**
     - Halaman "Lokasi Cabang" menampilkan peta dengan 2 marker cabang Toko Makmur Jaya.
     - Klik marker untuk menampilkan popup berisi nama, alamat, dan jam operasional cabang.
+14. **Foto Produk dari Kamera**
+    - Menggunakan Capacitor Camera API untuk mengambil dan mengunggah foto produk.
+    - Menampilkan pesan jika akses kamera ditolak atau pengambilan foto dibatalkan.
+15. **Cache Produk Offline (IndexedDB)**
+    - Menggunakan Dexie untuk menyimpan cache produk di IndexedDB agar daftar produk terakhir dapat ditampilkan saat offline.
+    - Memuat ulang data produk dari API saat koneksi kembali; perubahan produk yang dilakukan offline belum disinkronkan.
+16. **Progressive Web App (PWA)**
+    - Menyediakan manifest dan ikon aplikasi, serta Angular Service Worker pada build produksi.
+    - Tersedia halaman fallback sederhana saat aplikasi dibuka tanpa koneksi internet. Splash screen khusus belum dikonfigurasi.
 
 ---
 

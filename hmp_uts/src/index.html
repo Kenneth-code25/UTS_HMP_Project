@@ -3,7 +3,11 @@
 
 <head>
   <meta charset="utf-8"/>
+<<<<<<< HEAD
   <title>Ionic App</title>
+=======
+  <title>SIMOBILE</title>
+>>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
 
   <base href="/"/>
 
@@ -21,6 +25,20 @@
 </head>
 
 <body>
+   <div id="offline-fallback" style="display: none; text-align: center; padding: 40px 20px;">
+    <h2>Tidak Ada Koneksi Internet</h2>
+
+    <p>
+      SIMOBILE sedang tidak dapat terhubung ke internet.
+      Periksa koneksi internet kamu, lalu coba kembali.
+    </p>
+
+    <button onclick="window.location.reload()">
+      Coba Lagi
+    </button>
+
+    <p>SIMOBILE - Toko</p>
+  </div>
   <app-root></app-root>
   <noscript>Please enable JavaScript to continue using this application.</noscript>
 </body>

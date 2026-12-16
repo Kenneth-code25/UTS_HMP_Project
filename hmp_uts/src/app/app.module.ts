@@ -19,7 +19,11 @@ import { ServiceWorkerModule } from '@angular/service-worker';
         enabled: !isDevMode(),
         // Register the ServiceWorker as soon as the application is stable
         // or after 30 seconds (whichever comes first).
+<<<<<<< HEAD
         registrationStrategy: 'registerImmediately'
+=======
+        registrationStrategy: 'registerWhenStable:30000'
+>>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
       })
     ],
   providers: [

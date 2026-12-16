@@ -62,8 +62,12 @@ const routes: Routes = [
   {
     path: 'cabang',
     loadChildren: () => import('./cabang/cabang.module').then( m => m.CabangPageModule)
+  },  {
+    path: 'offline',
+    loadChildren: () => import('./offline/offline.module').then( m => m.OfflinePageModule)
   }
 
+<<<<<<< HEAD
 
 
 
@@ -75,4 +79,17 @@ const routes: Routes = [
   ],
   exports: [RouterModule]
 })
+=======
+
+
+
+];
+
+@NgModule({
+  imports: [
+    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
+  ],
+  exports: [RouterModule]
+})
+>>>>>>> dfa7602f511079144ba39418ef45753091ee1e69
 export class AppRoutingModule { } 

@@ -27,13 +27,13 @@ export class Transaksi {
     const counts = new Map<string, { totalTerjual: number; url?: string; kategori?: string; harga?: number }>();
     for (const trx of this.transaksiList) {
       for (const item of trx.items) {
-        const key = item.nama;
+        const key = item.product?.nama;
         if (!counts.has(key)) {
           counts.set(key, {
             totalTerjual: 0,
-            url: item.url,
-            kategori: item.kategori,
-            harga: item.harga || item.totalHarga / item.jumlah
+            url: item.product?.url,
+            kategori: item.product?.kategori,
+            harga: item.product?.harga || item.totalHarga / item.jumlah
           });
         }
         counts.get(key)!.totalTerjual += (Number(item.jumlah) || 0);
